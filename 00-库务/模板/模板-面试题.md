@@ -9,7 +9,10 @@ created: "<% tp.date.now('YYYY-MM-DD') %>"
 updated: "<% tp.date.now('YYYY-MM-DD') %>"
 source: []
 related: []
-tags: []                # 由 Agent 按 domain/type/status 生成三项
+tags:
+  - domain/<domain>      # 占位，由 Agent 按 domain 字段填入实际值
+  - type/<type>          # 占位，由 Agent 按 type 字段填入实际值
+  - status/<status>      # 占位，由 Agent 按 status 字段填入实际值
 ---
 
 # <% tp.file.title %>

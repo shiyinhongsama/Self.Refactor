@@ -3,6 +3,7 @@ uid: 2026-12-07-0008
 title: AI-Agent
 type: moc
 domain: 库务
+stack: AI-Agent
 topic: 库务/MOC
 status: growing
 created: 2026-12-07
@@ -12,6 +13,7 @@ related:
   - "[[总览]]"
 tags:
   - domain/库务
+  - stack/AI-Agent
   - type/moc
   - status/growing
 ---
@@ -26,6 +28,10 @@ tags:
 
 `AI-Agent/` 目录的索引入口。本页由 Agent 生成与刷新，人不需要手动维护。
 
+## 主要技术栈
+
+llm、rag、langchain4j、langgraph、mcp、openai。具体技术栈写在笔记的 `stack` 字段，不进目录名。
+
 ## 刷新触发条件
 
 - `AI-Agent/` 下新增笔记累计达 5 篇
@@ -34,7 +40,7 @@ tags:
 
 ## 当前收录
 
-（暂无笔记。Agent 刷新时按 `topic` 分组列出笔记标题的短链接。）
+（暂无笔记。Agent 刷新时按 `stack` 与 `topic` 分组列出笔记标题的短链接。）
 
 ## 待处理
 

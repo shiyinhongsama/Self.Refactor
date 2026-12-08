@@ -21,6 +21,7 @@ source:
   - "https://pagefind.app/docs/running-pagefind/"
 related:
   - "[[总览]]"
+  - "[[按内容管线实现代码星图静态网站渲染器]]"
 tags:
   - domain/项目
   - stack/multi

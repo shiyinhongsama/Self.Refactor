@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 
 export const read = (path: string) => readFileSync(path, 'utf8');
@@ -16,4 +16,12 @@ it('builds data-driven home, library and paired-note relations', () => {
   expect(read('dist/notes/2026-12-08-0004/index.html')).toContain('/library/%E5%90%8E%E7%AB%AF/java/java%E5%9F%BA%E7%A1%80/');
   expect(read('dist/notes/2026-12-08-0005/index.html')).toContain('covers');
   expect(read('dist/index.html')).not.toContain('编程到底是什么');
+});
+
+it('builds independent development and production search indexes', () => {
+  const index = JSON.parse(read('dist/search-index.json'));
+  expect(index.some((note: { title: string }) => note.title === 'Java 面向对象核心机制')).toBe(true);
+  expect(index).toHaveLength(13);
+  expect(index.every((note: { url: string }) => !decodeURIComponent(note.url).includes('00-库务/日记'))).toBe(true);
+  expect(existsSync('dist/pagefind/pagefind.js')).toBe(true);
 });

@@ -34,7 +34,7 @@ const parentUrl = libraryUrl(parentPath);
       <header class="lesson-header">
         <div class="lesson-breadcrumb"><a href={withBase('/library/')}>知识库</a><span>/</span><span>{parentPath}</span></div>
         <div class="lesson-kicker"><i></i><span>{note.data.type ?? 'note'}</span><span>{note.data.stack}</span></div>
-        <h1>{note.title}</h1>
+        <h1 data-pagefind-meta="title">{note.title}</h1>
         <p class="lesson-subtitle">从知识本体出发，保留理解、边界与连接。</p>
         <div class="lesson-byline"><span class="author-avatar">SR</span><div><strong>Self.Refactor</strong><span>持续重构中的个人知识库</span></div><div class="byline-meta"><span>UID {note.uid ?? '按路径寻址'}</span></div></div>
       </header>

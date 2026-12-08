@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url';
 
 export const atlasConfig = {
+  vaultUrl: new URL('.', import.meta.url).href,
   vaultRoot: fileURLToPath(new URL('.', import.meta.url)),
   include: [
     '前端/**/*.md',

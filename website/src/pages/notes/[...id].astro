@@ -1,0 +1,23 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { buildRegistry } from '../../lib/registry';
+import { setActiveRegistry } from '../../lib/remark-obsidian';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('notes', ({ data }) => data.status !== 'archived');
+  const registry = buildRegistry(entries);
+  const contentEntries = new Map(entries.map(entry => [entry.id, entry]));
+  setActiveRegistry(registry);
+  return registry.notes.map(entry => ({
+    params: { id: entry.uid ?? `_by-path/${entry.relativePath.replace(/\.md$/, '')}` },
+    props: { entry, contentEntry: contentEntries.get(entry.id)! }
+  }));
+}
+
+const { entry, contentEntry } = Astro.props;
+const { Content } = await render(contentEntry);
+---
+<BaseLayout title={entry.title}>
+  <main><h1>{entry.title}</h1><Content /></main>
+</BaseLayout>

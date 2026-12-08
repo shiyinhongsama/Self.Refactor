@@ -11,7 +11,7 @@
     "build": "astro check && astro build && pagefind --site dist",
     "preview": "astro preview",
     "start": "npm run build && astro preview",
-    "test": "vitest run",
+    "test": "npm run build && vitest run",
     "test:watch": "vitest"
   },
   "dependencies": {

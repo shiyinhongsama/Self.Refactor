@@ -21,7 +21,7 @@ npm run build
 npm run preview -- --host 127.0.0.1 --port 7100
 ```
 
-`npm run build` 依次执行 Astro 类型检查、静态构建和 Pagefind 中文索引。`dist/` 是可删除、可完整重建的产物，不要手工维护其中的 HTML。
+`npm run build` 依次执行 Astro 类型检查、静态构建和 Pagefind 中文索引。`npm test` 会先执行同一构建，再运行单元与产物测试，因此在干净检出中也可直接使用。`dist/` 是可删除、可完整重建的产物，不要手工维护其中的 HTML。
 
 也可以用一个命令完成构建并预览：
 

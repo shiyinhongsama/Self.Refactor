@@ -1,8 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ParticleHome from '../components/ParticleHome.astro';
 import { buildRegistry } from '../lib/registry';
 import { libraryUrl, withBase } from '../lib/url';
+import '../styles/home.css';
 
 const entries = await getCollection('notes', ({ data }) => data.status !== 'archived');
 const registry = buildRegistry(entries);
@@ -22,44 +24,10 @@ const domains = roots.map((root, index) => {
   const stacks = [...new Set(notes.map(note => note.data.stack).filter(Boolean))];
   return { root, notes, stacks, ...palette[index % palette.length] };
 });
-const relationCount = registry.notes.reduce((total, note) => total + note.outgoing.length, 0);
 ---
-<BaseLayout title="代码星图 · 让知识越积越厚" currentPath={Astro.url.pathname}>
+<BaseLayout title="代码星图 · 让知识越积越厚" currentPath={Astro.url.pathname} page="home">
   <main>
-    <section class="hero section-shell">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="eyebrow-line"></span> FOR THE CURIOUS MINDS <span class="eyebrow-dot">·</span> 为长期主义者而建</div>
-        <h1>让知识，<br />长成一张<span class="hand-underline">看得见</span>的图。</h1>
-        <p class="hero-lead">记录理解，连接知识，定期回看。<br />这里的内容直接来自 Obsidian，每一次重构都有迹可循。</p>
-        <div class="hero-actions">
-          {latest && <a class="primary-button" href={withBase(latest.url)}>从最近更新出发 <span>→</span></a>}
-          <a class="text-button" href={withBase('/library/')}>打开知识索引 <span>↗</span></a>
-        </div>
-        <div class="hero-meta">
-          <div><strong>{registry.notes.length}</strong><span>篇公开笔记</span></div>
-          <div><strong>{domains.length}</strong><span>个内容分区</span></div>
-          <div><strong>{relationCount}</strong><span>条显式关联</span></div>
-        </div>
-      </div>
-      <div class="hero-art" aria-label="记录、连接、重构与回看的学习轨道">
-        <div class="art-grid"></div>
-        <div class="art-label"><span class="tiny-dot"></span> YOUR LEARNING ORBIT</div>
-        <svg class="orbit-svg" viewBox="0 0 620 600" fill="none" role="img" aria-label="知识持续生长的轨道">
-          <defs><linearGradient id="routeGradient" x1="110" y1="470" x2="500" y2="110" gradientUnits="userSpaceOnUse"><stop stop-color="#8CC5A8"/><stop offset=".36" stop-color="#E7B296"/><stop offset=".7" stop-color="#B9A4D7"/><stop offset="1" stop-color="#8AB8D1"/></linearGradient></defs>
-          <circle cx="315" cy="292" r="205" stroke="var(--line)" stroke-dasharray="3 8"/>
-          <circle cx="315" cy="292" r="145" stroke="var(--line)"/>
-          <path d="M118 456C139 374 186 338 242 350C302 363 311 281 361 259C412 237 438 180 491 132" stroke="url(#routeGradient)" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 9"/>
-          <g class="orbit-node"><rect x="76" y="415" width="118" height="88" rx="24" fill="var(--mint)" transform="rotate(-9 76 415)"/><text x="116" y="456">记录</text><text x="116" y="477" class="orbit-en">WRITE</text></g>
-          <g class="orbit-node"><rect x="204" y="303" width="118" height="88" rx="24" fill="var(--peach)" transform="rotate(7 204 303)"/><text x="252" y="347">连接</text><text x="252" y="368" class="orbit-en">LINK</text></g>
-          <g class="orbit-node"><rect x="339" y="216" width="118" height="88" rx="24" fill="var(--lilac)" transform="rotate(-5 339 216)"/><text x="386" y="259">重构</text><text x="386" y="280" class="orbit-en">REFACTOR</text></g>
-          <g class="orbit-node"><rect x="446" y="87" width="118" height="88" rx="24" fill="var(--sky)" transform="rotate(8 446 87)"/><text x="493" y="130">回看</text><text x="493" y="151" class="orbit-en">REVIEW</text></g>
-          <circle cx="315" cy="292" r="8" fill="var(--green)"/><circle cx="315" cy="292" r="20" stroke="var(--green)" opacity=".25"/>
-        </svg>
-        <div class="art-note note-one"><span>01</span><p>先建立直觉<br /><small>再追求技巧</small></p></div>
-        <div class="art-note note-two"><span>∞</span><p>保持好奇<br /><small>持续生长</small></p></div>
-        <div class="art-caption">EVERY EXPERT WAS ONCE A BEGINNER.</div>
-      </div>
-    </section>
+    <ParticleHome latestUrl={latest?.url} latestTitle={latest?.title} />
 
     <section class="path-section section-shell" aria-labelledby="domains-title">
       <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> KNOWLEDGE FIELD</div><h2 id="domains-title">每一片内容，<br />都有自己的位置。</h2></div><p>目录来自真实文件，统计来自笔记本身。<br />新增内容后，下一次构建会自动生长。</p></div>

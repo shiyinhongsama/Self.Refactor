@@ -1,0 +1,56 @@
+---
+import { withBase } from '../lib/url';
+
+interface Props {
+  latestUrl?: string;
+  latestTitle?: string;
+}
+
+const { latestUrl, latestTitle } = Astro.props;
+const primaryUrl = latestUrl ? withBase(latestUrl) : withBase('/library/');
+---
+<section class="scifi-home" aria-labelledby="home-title">
+  <div class="scifi-vignette" aria-hidden="true"></div>
+  <div class="scifi-scanlines" aria-hidden="true"></div>
+  <div class="scifi-topline">
+    <span>CODE ATLAS <i>/</i> KNOWLEDGE FIELD</span>
+    <span class="scifi-signal"><i></i> SIGNAL ACTIVE</span>
+    <span>SELF.REFACTOR · EST. 2026</span>
+  </div>
+  <div class="scifi-stage">
+    <div class="scifi-copy">
+      <div class="scifi-kicker"><span>01</span> A LIVING ARCHIVE OF HUMAN KNOWLEDGE</div>
+      <h1 id="home-title">让知识，<br /><span>越积越厚。</span></h1>
+      <p>记录理解，连接知识，定期回看。<br />在时间里，沉淀属于你的知识形态。</p>
+      <div class="scifi-actions">
+        <a class="scifi-primary" href={primaryUrl} aria-label={latestTitle ? `阅读最近更新：${latestTitle}` : '打开知识索引'}>
+          <span>{latestUrl ? '进入最近笔记' : '打开知识索引'}</span><span aria-hidden="true">→</span>
+        </a>
+        <a href={withBase('/library/')}>知识索引</a>
+        <a href={withBase('/map/')}>探索地图 <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="scifi-visual" data-particle-field>
+      <canvas class="particle-canvas" data-particle-canvas aria-hidden="true"></canvas>
+      <div class="particle-hud hud-top-left"><span>ARCHIVE_01</span><small>KNOWLEDGE TREE</small></div>
+      <div class="particle-hud hud-top-right"><span>LIVE RENDER</span><small data-particle-count>0 PARTICLES</small></div>
+      <div class="particle-crosshair crosshair-a" aria-hidden="true"></div>
+      <div class="particle-crosshair crosshair-b" aria-hidden="true"></div>
+      <div class="particle-cursor" data-particle-cursor aria-hidden="true"><i></i><span>MOVE</span></div>
+      <div class="particle-caption" aria-hidden="true"><span>MOVE TO DISTURB THE FIELD</span><small>CLICK TO EMIT A PULSE</small></div>
+      <div class="particle-coordinates" data-particle-coordinates aria-hidden="true">X 000 · Y 000</div>
+    </div>
+  </div>
+  <nav class="scifi-bottom" aria-label="首页快捷导航">
+    <a href={withBase('/map/')}><span>01</span><div><strong>成长笔记</strong><small>持续积累</small></div><i>↗</i></a>
+    <a href={withBase('/library/')}><span>02</span><div><strong>知识索引</strong><small>各归其位</small></div><i>↗</i></a>
+    <a href={withBase('/map/')}><span>03</span><div><strong>回顾地图</strong><small>看见关联</small></div><i>↗</i></a>
+  </nav>
+  <div class="scifi-foot"><span>真正牢固的知识，都见过第二次。</span><span>EST. 2026 · KEEP NOTES</span></div>
+</section>
+
+<script>
+  import { initParticleField } from '../scripts/particle-field';
+  const field = document.querySelector<HTMLElement>('[data-particle-field]');
+  if (field) initParticleField(field);
+</script>

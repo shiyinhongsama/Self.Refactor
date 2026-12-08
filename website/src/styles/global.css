@@ -12,6 +12,8 @@ img { max-width: 100%; height: auto; }
 .eyebrow-line { width: 27px; height: 1px; background: currentColor; display: inline-block; }
 .eyebrow-dot { color: var(--ink-soft); }
 .serif-accent { font-family: var(--serif); font-weight: 500; }
+.hand-underline { position: relative; display: inline-block; z-index: 1; }
+.hand-underline::after { content: ''; position: absolute; left: -2%; right: -2%; bottom: 6%; height: 13px; background: var(--mint); z-index: -1; border-radius: 60% 20% 50% 25%; transform: rotate(-1.4deg); }
 
 .site-header { height: var(--header-h); padding: 0 56px; display: flex; align-items: center; justify-content: space-between; gap: 30px; position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(18px); border-bottom: 1px solid color-mix(in srgb, var(--line) 65%, transparent); }
 .brand { display: inline-flex; align-items: center; gap: 11px; flex-shrink: 0; }
@@ -36,33 +38,6 @@ img { max-width: 100%; height: auto; }
 .primary-button.small { min-height: 40px; padding: 0 19px; font-size: 12px; gap: 12px; }
 .text-button { display: inline-flex; align-items: center; gap: 13px; font-size: 13px; padding: 12px 2px; border-bottom: 1px solid var(--line); transition: gap .25s; }
 .text-button:hover { gap: 20px; }
-
-.hero { min-height: calc(100svh - var(--header-h)); display: grid; grid-template-columns: 1.02fr 1fr; align-items: center; position: relative; padding-block: 50px 72px; gap: 30px; }
-.hero-copy { position: relative; z-index: 2; }
-.hero h1 { margin: 31px 0 26px; font-family: var(--serif); font-size: clamp(45px, 4.55vw, 70px); font-weight: 600; line-height: 1.36; letter-spacing: -1.8px; }
-.hand-underline { position: relative; display: inline-block; z-index: 1; }
-.hand-underline::after { content: ''; position: absolute; left: -2%; right: -2%; bottom: 6%; height: 13px; background: var(--mint); z-index: -1; border-radius: 60% 20% 50% 25%; transform: rotate(-1.4deg); }
-.hero-lead { font-size: 15px; line-height: 2.05; color: var(--ink-soft); letter-spacing: .25px; margin: 0; }
-.hero-actions { display: flex; align-items: center; gap: 30px; margin-top: 35px; flex-wrap: wrap; }
-.hero-meta { display: flex; margin-top: 55px; }
-.hero-meta > div { display: flex; flex-direction: column; gap: 3px; min-width: 122px; padding-right: 27px; margin-right: 27px; border-right: 1px solid var(--line); }
-.hero-meta > div:last-child { border-right: 0; }
-.hero-meta strong { font-size: 25px; font-weight: 500; letter-spacing: -1px; }
-.hero-meta span { font-size: 10px; color: var(--ink-soft); letter-spacing: .5px; }
-.hero-art { width: 100%; max-width: 620px; justify-self: end; position: relative; aspect-ratio: 1 / 1; }
-.art-grid { position: absolute; inset: 7%; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 31px 31px; opacity: .35; border-radius: 50%; mask-image: radial-gradient(circle, black 20%, transparent 70%); }
-.orbit-svg { width: 100%; height: 100%; position: relative; z-index: 2; overflow: visible; }
-.orbit-node text { fill: var(--ink); font-family: var(--serif); font-size: 15px; font-weight: 600; }
-.orbit-node .orbit-en { font-family: var(--mono); font-size: 8px; font-weight: 400; letter-spacing: 1px; opacity: .65; }
-.art-label { position: absolute; top: 5%; right: 5%; font-family: var(--mono); font-size: 8px; letter-spacing: 1.4px; color: var(--ink-soft); display: flex; align-items: center; gap: 6px; }
-.tiny-dot { width: 5px; height: 5px; background: #9aac9f; border-radius: 50%; }
-.art-note { position: absolute; z-index: 3; display: flex; gap: 9px; align-items: flex-start; background: color-mix(in srgb, var(--surface) 88%, transparent); border: 1px solid var(--line); padding: 10px 13px; border-radius: 10px; box-shadow: 0 8px 30px color-mix(in srgb, var(--ink) 6%, transparent); backdrop-filter: blur(8px); }
-.art-note > span { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); line-height: 1.6; }
-.art-note p { margin: 0; font-size: 10px; line-height: 1.55; }
-.art-note small { color: var(--ink-soft); font-size: 9px; }
-.note-one { left: 3%; top: 34%; transform: rotate(-3deg); }
-.note-two { right: -1%; bottom: 16%; transform: rotate(2deg); }
-.art-caption { position: absolute; bottom: 2%; left: 18%; font-family: var(--mono); font-size: 8px; letter-spacing: 2.2px; color: var(--ink-soft); }
 
 .path-section, .recent-section { padding-block: 105px 100px; }
 .section-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 50px; margin-bottom: 48px; }

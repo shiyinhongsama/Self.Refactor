@@ -9,7 +9,8 @@ import '../styles/responsive.css';
 const {
   title = '代码星图',
   description = '记录理解，连接知识，定期回看。',
-  currentPath = Astro.url.pathname
+  currentPath = Astro.url.pathname,
+  page = ''
 } = Astro.props;
 ---
 <!doctype html>
@@ -31,7 +32,7 @@ const {
       } catch { /* 无本地存储时使用默认浅色主题。 */ }
     </script>
   </head>
-  <body id="top">
+  <body id="top" data-page={page || undefined}>
     <div class="grain" aria-hidden="true"></div>
     <SiteHeader currentPath={currentPath} />
     <slot />

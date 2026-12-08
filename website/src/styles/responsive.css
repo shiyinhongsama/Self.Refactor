@@ -2,7 +2,6 @@
   .section-shell { width: min(calc(100% - 72px), 1100px); }
   .site-header { padding-inline: 36px; }
   .header-note { display: none; }
-  .hero h1 { font-size: 51px; }
   .stage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stage-card { min-height: 340px; }
   .note-layout { grid-template-columns: 195px minmax(0, 1fr); gap: 40px; }
@@ -15,10 +14,6 @@
   .site-header { padding-inline: 24px; gap: 20px; }
   .main-nav { gap: 22px; }
   .header-actions .primary-button { display: none; }
-  .hero { grid-template-columns: 1fr; padding-top: 70px; min-height: auto; }
-  .hero-copy { max-width: 650px; }
-  .hero h1 { font-size: clamp(43px, 7.5vw, 62px); }
-  .hero-art { max-width: 570px; justify-self: center; margin-top: 15px; }
   .section-heading { align-items: flex-start; flex-direction: column; gap: 22px; }
   .recent-item { grid-template-columns: 34px minmax(0, 1fr) 90px 24px; }
   .recent-item time { display: none; }
@@ -48,21 +43,10 @@
   .theme-toggle { width: 32px; height: 32px; flex-basis: 32px; font-size: 15px; }
   .search-panel { padding: 22px 18px; }
   .search-hint { flex-wrap: wrap; gap: 10px; }
-  .hero { padding-block: 48px 45px; }
   .eyebrow { font-size: 8px; letter-spacing: 1px; gap: 7px; }
   .eyebrow-line { width: 18px; }
-  .hero h1 { font-size: 38px; line-height: 1.45; margin-top: 24px; letter-spacing: -1px; }
-  .hero-lead { font-size: 12px; line-height: 2; }
-  .hero-actions { gap: 18px; margin-top: 28px; }
   .primary-button { min-height: 45px; padding: 0 18px; font-size: 11px; }
   .text-button { font-size: 11px; }
-  .hero-meta { margin-top: 38px; }
-  .hero-meta > div { min-width: 0; flex: 1; padding-right: 12px; margin-right: 12px; }
-  .hero-meta strong { font-size: 21px; }
-  .hero-meta span { font-size: 8px; }
-  .hero-art { margin-top: 10px; }
-  .art-note { display: none; }
-  .art-caption { left: 12%; font-size: 6px; }
   .path-section, .recent-section { padding-block: 58px 60px; }
   .section-heading { margin-bottom: 30px; }
   .section-heading h2 { font-size: 29px; }

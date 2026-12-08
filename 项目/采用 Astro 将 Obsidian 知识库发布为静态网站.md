@@ -7,7 +7,7 @@ stack: multi
 topic: 代码星图/静态网站
 status: seed
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-09
 source:
   - "用户指派：将 D:/projects/code-atlas demo 改造成与当前知识库结合的静态网站渲染器，保留代码星图风格并重新组织页面，支持本地 Node 与 Docker 运行"
   - "https://docs.astro.build/en/guides/content-collections/"
@@ -22,6 +22,7 @@ source:
 related:
   - "[[总览]]"
   - "[[按内容管线实现代码星图静态网站渲染器]]"
+  - "[[恢复代码星图粒子首页]]"
 tags:
   - domain/项目
   - stack/multi

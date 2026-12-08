@@ -10,7 +10,7 @@ it('renders a real note as independent HTML without private content', () => {
 });
 
 it('builds data-driven home, library and paired-note relations', () => {
-  expect(read('dist/index.html')).toContain('Java 面向对象核心机制');
+  expect(read('dist/index.html')).toContain('Java 基本语法与基本数据结构');
   expect(read('dist/library/index.html')).toContain('后端');
   expect(read('dist/library/index.html')).toContain('/library/%E5%90%8E%E7%AB%AF/java/java%E5%9F%BA%E7%A1%80/');
   expect(read('dist/notes/2026-12-08-0004/index.html')).toContain('/library/%E5%90%8E%E7%AB%AF/java/java%E5%9F%BA%E7%A1%80/');
@@ -18,10 +18,22 @@ it('builds data-driven home, library and paired-note relations', () => {
   expect(read('dist/index.html')).not.toContain('编程到底是什么');
 });
 
+it('restores the particle home with real routes and no demo hash links', () => {
+  const html = read('dist/index.html');
+  expect(html).toContain('data-particle-field');
+  expect(html).toContain('data-particle-canvas');
+  expect(html).toContain('CLICK TO EMIT A PULSE');
+  expect(html).toContain('href="/notes/2026-12-09-0001/"');
+  expect(html).toContain('href="/library/"');
+  expect(html).toContain('href="/map/"');
+  expect(html).not.toContain('#/lesson/');
+  expect(html).not.toContain('class="orbit-svg"');
+});
+
 it('builds independent development and production search indexes', () => {
   const index = JSON.parse(read('dist/search-index.json'));
   expect(index.some((note: { title: string }) => note.title === 'Java 面向对象核心机制')).toBe(true);
-  expect(index).toHaveLength(13);
+  expect(index).toHaveLength(14);
   expect(index.every((note: { url: string }) => !decodeURIComponent(note.url).includes('00-库务/日记'))).toBe(true);
   expect(existsSync('dist/pagefind/pagefind.js')).toBe(true);
 });

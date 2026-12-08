@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { expect, it } from 'vitest';
 
 export const read = (path: string) => readFileSync(path, 'utf8');
@@ -64,6 +64,16 @@ it('uses the Self.Refactor brand across public pages and metadata', () => {
   }
   expect(home).toContain('A LIVING KNOWLEDGE ARCHIVE');
   expect(home).toContain('© 2026 SELF.REFACTOR');
+});
+
+it('ships the Mermaid full-screen viewer with note pages', () => {
+  const scripts = readdirSync('dist/_astro')
+    .filter(file => file.endsWith('.js'))
+    .map(file => read(`dist/_astro/${file}`))
+    .join('\n');
+  expect(scripts).toContain('mermaid-viewer-stage');
+  expect(scripts).toContain('data-mermaid-zoom-in');
+  expect(scripts).toContain('放大查看第');
 });
 
 it('builds a useful 404 page and preserves sanitized code highlighting', () => {

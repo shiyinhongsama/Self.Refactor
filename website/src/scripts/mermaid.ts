@@ -1,3 +1,5 @@
+import { enhanceMermaidDiagrams } from './diagram-viewer';
+
 export async function renderMermaids(theme: 'light' | 'dark'): Promise<void> {
   const nodes = [...document.querySelectorAll<HTMLElement>('.mermaid')];
   if (nodes.length === 0) return;
@@ -18,4 +20,5 @@ export async function renderMermaids(theme: 'light' | 'dark'): Promise<void> {
     node.textContent = node.dataset.mermaidSource;
   }
   await mermaid.run({ nodes });
+  enhanceMermaidDiagrams(document);
 }

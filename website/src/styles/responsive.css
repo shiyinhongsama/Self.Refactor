@@ -82,6 +82,12 @@
   .markdown-body h3 { font-size: 18px; }
   .markdown-body pre { padding: 17px; }
   .markdown-body pre code { font-size: 10px; }
+  .markdown-body .mermaid { padding: 50px 12px 16px; }
+  .mermaid-viewer-toolbar { align-items: flex-start; flex-direction: column; gap: 12px; padding: 14px; }
+  .mermaid-viewer-title small { display: none; }
+  .mermaid-viewer-controls { width: 100%; justify-content: flex-end; gap: 6px; }
+  .mermaid-viewer-controls [data-mermaid-close] { margin-left: auto; }
+  .mermaid-viewer-stage { padding: 16px; }
   .markdown-body th, .markdown-body td { padding: 8px 10px; }
   .site-footer { padding-inline: 18px; margin-top: 60px; }
   .footer-top { flex-direction: column; padding-block: 33px; gap: 20px; }

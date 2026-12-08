@@ -25,7 +25,7 @@ const domains = roots.map((root, index) => {
   return { root, notes, stacks, ...palette[index % palette.length] };
 });
 ---
-<BaseLayout title="代码星图 · 让知识越积越厚" currentPath={Astro.url.pathname} page="home">
+<BaseLayout title="Self.Refactor · 让知识越积越厚" currentPath={Astro.url.pathname} page="home">
   <main>
     <ParticleHome latestUrl={latest?.url} latestTitle={latest?.title} />
 

@@ -44,7 +44,7 @@ export function initSearch(): void {
     return Promise.all(response.results.slice(0, 20).map(async result => {
       const data = await result.data();
       return {
-        title: data.meta?.title?.replace(/\s*·\s*代码星图$/, '') || data.url,
+        title: data.meta?.title?.replace(/\s*·\s*Self\.Refactor$/, '') || data.url,
         url: data.url,
         excerpt: data.excerpt.replace(/<[^>]+>/g, '')
       };

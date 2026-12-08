@@ -9,7 +9,7 @@ const entries = await getCollection('notes', ({ data }) => data.status !== 'arch
 const registry = buildRegistry(entries);
 const tree = buildKnowledgeTree([...registry.notes].sort((a, b) => a.relativePath.localeCompare(b.relativePath, 'zh-CN')));
 ---
-<BaseLayout title="知识库 · 代码星图" currentPath={Astro.url.pathname}>
+<BaseLayout title="知识库 · Self.Refactor" currentPath={Astro.url.pathname}>
   <main class="library-page section-shell">
     <header class="page-hero"><div class="eyebrow"><span class="eyebrow-line"></span> KNOWLEDGE INDEX</div><h1>所有笔记，<br /><span class="serif-accent">各归其位。</span></h1><p>目录结构来自当前 Vault。选择目录浏览分区，或直接进入一篇笔记。</p><div class="map-summary"><span><strong>{registry.notes.length}</strong> 篇笔记</span><span><strong>{tree.length}</strong> 个一级分区</span></div></header>
     <div class="library-panel"><div class="library-panel-head"><span>VAULT ROOT</span><strong>Self.Refactor</strong><small>自动生成</small></div><KnowledgeTree nodes={tree} /></div>

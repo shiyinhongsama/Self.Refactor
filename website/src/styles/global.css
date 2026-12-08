@@ -20,7 +20,7 @@ img { max-width: 100%; height: auto; }
 .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; }
 .brand-mark svg { width: 100%; height: 100%; }
 .brand-copy { display: flex; flex-direction: column; gap: 2px; }
-.brand-copy strong { font-family: var(--serif); font-size: 17px; letter-spacing: 2px; font-weight: 700; }
+.brand-copy strong { font-family: var(--mono); font-size: 16px; letter-spacing: .3px; font-weight: 700; }
 .brand-copy small { font-family: var(--mono); font-size: 8px; letter-spacing: 2.2px; color: var(--ink-soft); }
 .main-nav { display: flex; align-items: center; gap: 36px; }
 .nav-link { font-size: 13px; color: var(--ink-soft); position: relative; padding: 10px 0; white-space: nowrap; }

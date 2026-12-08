@@ -30,17 +30,18 @@
 
 @media (max-width: 620px) {
   .section-shell { width: calc(100% - 36px); }
-  .site-header { padding-inline: 18px; gap: 8px; }
-  .brand-mark { width: 32px; height: 32px; }
-  .brand-copy strong { font-size: 14px; }
-  .brand-copy small { font-size: 6px; }
-  .main-nav { gap: 10px; margin-left: auto; }
-  .nav-link { font-size: 10px; }
-  .header-actions { margin-left: 0; gap: 8px; }
+  .site-header { padding-inline: 12px; gap: 6px; }
+  .brand { gap: 6px; }
+  .brand-mark { width: 28px; height: 28px; }
+  .brand-copy strong { font-size: 11px; letter-spacing: 0; }
+  .brand-copy small { display: none; }
+  .main-nav { gap: 8px; margin-left: auto; }
+  .nav-link { font-size: 9px; }
+  .header-actions { margin-left: 0; gap: 4px; }
   .header-actions .primary-button { display: none; }
-  .search-toggle { width: 32px; height: 32px; min-height: 32px; padding: 0; justify-content: center; }
+  .search-toggle { width: 30px; height: 30px; min-height: 30px; padding: 0; justify-content: center; }
   .search-label, .search-toggle kbd { display: none; }
-  .theme-toggle { width: 32px; height: 32px; flex-basis: 32px; font-size: 15px; }
+  .theme-toggle { width: 30px; height: 30px; flex-basis: 30px; font-size: 14px; }
   .search-panel { padding: 22px 18px; }
   .search-hint { flex-wrap: wrap; gap: 10px; }
   .eyebrow { font-size: 8px; letter-spacing: 1px; gap: 7px; }

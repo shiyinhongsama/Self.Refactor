@@ -1,6 +1,6 @@
-# 代码星图运行手册
+# Self.Refactor 运行手册
 
-代码星图直接读取当前 Obsidian 库的白名单笔记，不需要把 Markdown 复制到 Astro 的 `src/`。网站源码在 `website/src/`，构建产物在根目录 `dist/`。
+Self.Refactor 直接读取当前 Obsidian 库的白名单笔记，不需要把 Markdown 复制到 Astro 的 `src/`。网站源码在 `website/src/`，构建产物在根目录 `dist/`。
 
 ## 本地运行
 

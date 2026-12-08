@@ -7,7 +7,7 @@ import '../styles/markdown.css';
 import '../styles/responsive.css';
 
 const {
-  title = '代码星图',
+  title = 'Self.Refactor',
   description = '记录理解，连接知识，定期回看。',
   currentPath = Astro.url.pathname,
   page = ''
@@ -38,11 +38,11 @@ const {
     <slot />
     <footer class="site-footer">
       <div class="footer-top">
-        <a class="brand" href={withBase('/')}><span class="brand-copy"><strong>代码星图</strong><small>CODE ATLAS</small></span></a>
+        <a class="brand" href={withBase('/')}><span class="brand-copy"><strong>Self.Refactor</strong><small>A LIVING KNOWLEDGE ARCHIVE</small></span></a>
         <p>记录理解，持续积累。<br />给每一位愿意回看与沉淀的开发者。</p>
         <nav class="footer-links" aria-label="页脚导航"><a href={withBase('/')}>成长笔记</a><a href={withBase('/map/')}>回顾地图</a><a href={withBase('/library/')}>知识索引</a></nav>
       </div>
-      <div class="footer-bottom"><span>© 2026 CODE ATLAS</span><span>DESIGNED FOR CURIOUS MINDS</span><a href="#top">回到顶部 ↑</a></div>
+      <div class="footer-bottom"><span>© 2026 SELF.REFACTOR</span><span>DESIGNED FOR CURIOUS MINDS</span><a href="#top">回到顶部 ↑</a></div>
     </footer>
     <script>
       import { initTheme } from '../scripts/theme';

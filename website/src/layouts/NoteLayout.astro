@@ -13,7 +13,7 @@ const { note, registry, headings } = Astro.props as {
 const parentPath = note.relativePath.split('/').slice(0, -1).join('/');
 const parentUrl = libraryUrl(parentPath);
 ---
-<BaseLayout title={`${note.title} · 代码星图`} currentPath={Astro.url.pathname}>
+<BaseLayout title={`${note.title} · Self.Refactor`} currentPath={Astro.url.pathname}>
   <div class="reading-progress" aria-hidden="true"><i></i></div>
   <main class="note-layout section-shell">
     <aside class="note-sidebar">

@@ -46,6 +46,26 @@ it('builds graph data on demand instead of embedding it in the map page', () => 
   expect(read('dist/map/index.html')).not.toContain('"nodes":');
 });
 
+it('uses the Self.Refactor brand across public pages and metadata', () => {
+  const home = read('dist/index.html');
+  const library = read('dist/library/index.html');
+  const note = read('dist/notes/2026-12-08-0004/index.html');
+  for (const html of [home, library, note]) {
+    const brandRegions = [
+      html.match(/<title>[\s\S]*?<\/title>/)![0],
+      html.match(/<header class="site-header">[\s\S]*?<\/header>/)![0],
+      html.match(/<footer class="site-footer">[\s\S]*?<\/footer>/)![0]
+    ];
+    for (const region of brandRegions) {
+      expect(region).toContain('Self.Refactor');
+      expect(region).not.toContain('代码星图');
+      expect(region).not.toContain('CODE ATLAS');
+    }
+  }
+  expect(home).toContain('A LIVING KNOWLEDGE ARCHIVE');
+  expect(home).toContain('© 2026 SELF.REFACTOR');
+});
+
 it('builds a useful 404 page and preserves sanitized code highlighting', () => {
   const notFound = read('dist/404.html');
   expect(notFound).toContain('没有找到这篇笔记');

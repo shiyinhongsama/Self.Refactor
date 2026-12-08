@@ -17,3 +17,6 @@ Desktop.ini
 
 # 同步工具产生的冲突副本
 *sync-conflict*
+
+# 本地 Git 隔离工作区
+.worktrees/

@@ -25,3 +25,11 @@ it('builds independent development and production search indexes', () => {
   expect(index.every((note: { url: string }) => !decodeURIComponent(note.url).includes('00-库务/日记'))).toBe(true);
   expect(existsSync('dist/pagefind/pagefind.js')).toBe(true);
 });
+
+it('builds graph data on demand instead of embedding it in the map page', () => {
+  const graph = JSON.parse(read('dist/graph.json'));
+  expect(graph.nodes.length).toBeGreaterThan(13);
+  expect(graph.links.length).toBeGreaterThan(13);
+  expect(JSON.stringify(graph)).not.toContain('00-库务/日记');
+  expect(read('dist/map/index.html')).not.toContain('"nodes":');
+});

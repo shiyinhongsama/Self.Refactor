@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="互动地图 · 代码星图" currentPath={Astro.url.pathname}>
+  <main class="map-page section-shell">
+    <header class="page-hero"><div class="eyebrow"><span class="eyebrow-line"></span> KNOWLEDGE CONSTELLATION</div><h1>看见笔记之间，<br /><span class="serif-accent">正在发生的连接。</span></h1><p>节点与边直接来自当前知识库。拖动、缩放，或从右侧列表按键盘进入笔记。</p></header>
+    <section class="map-workbench" aria-label="知识关系地图">
+      <div class="map-toolbar">
+        <label>内容分区<select data-graph-filter aria-label="按内容分区筛选"><option value="all">全部分区</option></select></label>
+        <div class="graph-legend" aria-label="关系图例"><span><i class="legend-directory"></i>目录</span><span><i class="legend-related"></i>关联</span><span><i class="legend-covers"></i>专题配对</span><span><i class="legend-body"></i>正文引用</span></div>
+      </div>
+      <div class="map-main">
+        <div class="map-canvas-wrap">
+          <canvas data-graph-canvas role="img" aria-label="可缩放和拖动的知识关系图">当前浏览器不支持 Canvas，请使用右侧节点列表。</canvas>
+          <div class="graph-status" data-graph-status role="status">正在读取关系数据…</div>
+          <button class="graph-retry" data-graph-retry type="button" hidden>重新加载</button>
+        </div>
+        <aside class="graph-node-panel" aria-label="图中的节点列表">
+          <div class="graph-panel-head"><h2>节点列表</h2><span data-graph-count>0</span></div>
+          <p class="graph-detail" data-graph-detail>悬停节点查看关系类型；使用下面的列表可以直接打开页面。</p>
+          <ul data-graph-nodes></ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <script>
+    import { initGraph } from '../scripts/graph-client';
+    initGraph();
+  </script>
+</BaseLayout>

@@ -27,6 +27,10 @@
   .back-link { grid-column: 1 / -1; margin-bottom: 0; }
   .note-metadata { margin-top: 0; }
   .footer-top { flex-wrap: wrap; }
+  .map-main { grid-template-columns: 1fr; }
+  .map-canvas-wrap canvas { height: 520px; }
+  .graph-node-panel { border-left: 0; border-top: 1px solid var(--line); }
+  .graph-node-panel ul { max-height: 320px; }
 }
 
 @media (max-width: 620px) {
@@ -98,4 +102,8 @@
   .footer-top { flex-direction: column; padding-block: 33px; gap: 20px; }
   .footer-links { gap: 20px; }
   .footer-bottom span:nth-child(2) { display: none; }
+  .map-toolbar { align-items: flex-start; flex-direction: column; }
+  .map-main { min-height: 0; }
+  .map-canvas-wrap canvas { height: 420px; }
+  .graph-legend { gap: 10px; }
 }

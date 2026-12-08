@@ -20,3 +20,10 @@ Desktop.ini
 
 # 本地 Git 隔离工作区
 .worktrees/
+
+# Astro 与网站构建
+node_modules/
+dist/
+.astro/
+website/.astro/
+website/reference/

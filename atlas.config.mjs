@@ -1,0 +1,28 @@
+import { fileURLToPath } from 'node:url';
+
+export const atlasConfig = {
+  vaultRoot: fileURLToPath(new URL('.', import.meta.url)),
+  include: [
+    '前端/**/*.md',
+    '后端/**/*.md',
+    '架构与基础设施/**/*.md',
+    'AI-Agent/**/*.md',
+    '通用工程/**/*.md',
+    '项目/**/*.md',
+    '面试/**/*.md',
+    '00-库务/MOC/**/*.md'
+  ],
+  exclude: [
+    '**/归档/**',
+    '00-库务/日记/**',
+    '.obsidian/**',
+    'website/**',
+    'node_modules/**',
+    'dist/**',
+    '**/.*/**'
+  ],
+  site: 'http://localhost:7100',
+  base: '/',
+  title: '代码星图',
+  description: '记录理解，连接知识，定期回看。'
+};

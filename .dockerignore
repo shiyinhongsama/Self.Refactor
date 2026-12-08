@@ -1,0 +1,14 @@
+.git
+.gitignore
+.worktrees
+.obsidian
+.trash
+node_modules
+dist
+.astro
+website/.astro
+website/reference
+00-库务/日记
+00-库务/模板
+归档
+*.tmp

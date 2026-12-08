@@ -89,7 +89,7 @@ export function remarkObsidian() {
               value: resolved.label,
               data: { hName: 'span', hProperties: { className: ['unresolved-link'] } }
             }
-          : { type: 'link', url: resolved.url, children: [{ type: 'text', value: resolved.label }] };
+          : { type: 'link', url: withBase(resolved.url), children: [{ type: 'text', value: resolved.label }] };
       });
       parent.children.splice(index, 1, ...children);
     });

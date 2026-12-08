@@ -22,8 +22,8 @@ export const atlasConfig = {
     'dist/**',
     '**/.*/**'
   ],
-  site: 'http://localhost:7100',
-  base: '/',
+  site: process.env.ATLAS_SITE || 'http://localhost:7100',
+  base: process.env.ATLAS_BASE || '/',
   title: '代码星图',
   description: '记录理解，连接知识，定期回看。'
 };

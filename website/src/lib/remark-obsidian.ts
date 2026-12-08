@@ -1,5 +1,10 @@
+import { existsSync } from 'node:fs';
+import path from 'node:path';
 import { visit } from 'unist-util-visit';
+import { atlasConfig } from '../../../atlas.config.mjs';
+import { normalizeAssetReference } from './assets';
 import { resolveWikiLink } from './links';
+import { withBase } from './url';
 import type { NoteRegistry } from './types';
 
 let activeRegistry: NoteRegistry | undefined;
@@ -37,25 +42,61 @@ export function parseCallout(input: string): { kind: string; title: string } | n
   return match ? { kind: match[1].toLowerCase(), title: match[2] ?? '' } : null;
 }
 
+function missingAsset(raw: string, source: string) {
+  console.warn(`${source}：附件不存在或不在 assets/ 发布目录内 ${raw}`);
+  return {
+    type: 'text',
+    value: `附件不可用：${raw}`,
+    data: {
+      hName: 'span',
+      hProperties: {
+        className: ['unresolved-link', 'missing-asset'],
+        role: 'img',
+        ariaLabel: `附件不可用：${raw}`
+      }
+    }
+  };
+}
+
+function assetNode(raw: string, alt: string, source: string) {
+  const asset = normalizeAssetReference(raw);
+  if (!asset) return undefined;
+  const assetsRoot = path.resolve(atlasConfig.vaultRoot, 'assets');
+  const sourcePath = path.resolve(atlasConfig.vaultRoot, asset);
+  const relative = path.relative(assetsRoot, sourcePath);
+  const inside = relative !== '' && relative !== '..' && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative);
+  if (!inside || !existsSync(sourcePath)) return missingAsset(raw, source);
+  return { type: 'image', url: withBase(`/${asset}`), alt: alt || asset.split('/').at(-1) };
+}
+
 export function remarkObsidian() {
   return (tree: any, file: any) => {
+    const source = file.path || file.history?.[0] || '';
     visit(tree, 'text', (node: any, index: number | undefined, parent: any) => {
       if (!parent || index === undefined || !activeRegistry) return;
       const parts = splitObsidianText(node.value);
       if (parts.length < 1 || parts.every(part => part.kind === 'text')) return;
       const children = parts.map(part => {
         if (part.kind === 'text') return { type: 'text', value: part.value };
-        if (part.kind === 'embed') return {
-          type: 'image',
-          url: `/${part.raw.replace(/^\//, '')}`,
-          alt: part.raw.split('/').at(-1)
-        };
-        const resolved = resolveWikiLink(activeRegistry!, file.path || file.history?.[0] || '', part.raw);
+        if (part.kind === 'embed') {
+          return assetNode(part.raw, part.raw.split('/').at(-1) ?? '', source)
+            ?? missingAsset(part.raw, source);
+        }
+        const resolved = resolveWikiLink(activeRegistry!, source, part.raw);
         return resolved.unresolved
-          ? { type: 'text', value: resolved.label }
+          ? {
+              type: 'text',
+              value: resolved.label,
+              data: { hName: 'span', hProperties: { className: ['unresolved-link'] } }
+            }
           : { type: 'link', url: resolved.url, children: [{ type: 'text', value: resolved.label }] };
       });
       parent.children.splice(index, 1, ...children);
+    });
+    visit(tree, 'image', (node: any, index: number | undefined, parent: any) => {
+      if (!parent || index === undefined) return;
+      const transformed = assetNode(node.url, node.alt ?? '', source);
+      if (transformed) parent.children.splice(index, 1, transformed);
     });
     visit(tree, 'blockquote', (node: any) => {
       const firstText = node.children?.[0]?.children?.[0];

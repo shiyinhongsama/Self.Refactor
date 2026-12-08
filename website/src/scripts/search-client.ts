@@ -125,5 +125,6 @@ export function initSearch(): void {
       open();
     }
   }, { signal });
+  if (new URLSearchParams(window.location.search).get('search') === '1') open();
   window.addEventListener('pagehide', () => controller.abort(), { once: true });
 }

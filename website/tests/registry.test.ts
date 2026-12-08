@@ -33,4 +33,17 @@ describe('note registry', () => {
     expect(registry.notes[0].url).toBe('/notes/_by-path/%E9%A1%B9%E7%9B%AE/%E6%97%A0%20UID/');
     expect(registry.warnings[0]).toContain('项目/无 UID.md');
   });
+
+  it('fails strict link resolution with the source note path', () => {
+    const previous = process.env.ATLAS_STRICT_LINKS;
+    process.env.ATLAS_STRICT_LINKS = '1';
+    try {
+      const registry = buildRegistry([entry('项目/来源.md', { title: '来源' })]);
+      expect(() => resolveWikiLink(registry, '项目/来源.md', '不存在的笔记'))
+        .toThrow('项目/来源.md：失效双链 [[不存在的笔记]]');
+    } finally {
+      if (previous === undefined) delete process.env.ATLAS_STRICT_LINKS;
+      else process.env.ATLAS_STRICT_LINKS = previous;
+    }
+  });
 });

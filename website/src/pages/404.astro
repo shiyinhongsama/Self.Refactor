@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/url';
+---
+<BaseLayout title="页面未找到 · 代码星图">
+  <main class="not-found shell">
+    <span class="eyebrow">LOST BETWEEN THE STARS</span>
+    <p class="error-code" aria-hidden="true">404</p>
+    <h1>没有找到这篇笔记</h1>
+    <p>它可能已移动，或不在网站发布范围内。你可以从知识库重新找到一条学习路径。</p>
+    <nav aria-label="找不到页面时的导航">
+      <a class="primary-button" href={withBase('/')}>返回首页</a>
+      <a class="secondary-button" href={withBase('/library/')}>打开知识库</a>
+      <a class="secondary-button" href={withBase('/library/?search=1')}>搜索笔记</a>
+    </nav>
+  </main>
+</BaseLayout>
+
+<style>
+  .not-found { min-height: 62vh; padding-block: 90px 110px; text-align: center; }
+  .error-code { margin: 24px 0 -30px; color: var(--accent-bg); font-family: var(--serif); font-size: clamp(110px, 18vw, 220px); font-weight: 600; line-height: 1; }
+  h1 { margin: 0; font-family: var(--serif); font-size: clamp(34px, 5vw, 54px); font-weight: 600; }
+  h1 + p { max-width: 520px; margin: 20px auto 32px; color: var(--ink-soft); line-height: 1.9; }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+</style>

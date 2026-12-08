@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'vitest';
-import { parseCallout, splitObsidianText } from '../src/lib/remark-obsidian';
+import { describe, expect, it, vi } from 'vitest';
+import { buildRegistry } from '../src/lib/registry';
+import { parseCallout, remarkObsidian, setActiveRegistry, splitObsidianText } from '../src/lib/remark-obsidian';
 
 describe('Obsidian text transforms', () => {
   it('finds links without touching inline code', () => {
@@ -17,5 +18,21 @@ describe('Obsidian text transforms', () => {
   it('recognizes Obsidian callout kind and optional title', () => {
     expect(parseCallout('[!warning] 版本边界')).toEqual({ kind: 'warning', title: '版本边界' });
     expect(parseCallout('普通引用')).toBeNull();
+  });
+
+  it('renders a visible placeholder for a missing embedded asset', () => {
+    const warning = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    setActiveRegistry(buildRegistry([{ id: '项目/来源.md', body: '', data: { title: '来源' } }]));
+    const tree: any = {
+      type: 'root',
+      children: [{ type: 'paragraph', children: [{ type: 'text', value: '![[assets/not-found.png]]' }] }]
+    };
+    remarkObsidian()(tree, { path: '项目/来源.md' });
+    const placeholder = tree.children[0].children[0];
+    expect(placeholder.data.hName).toBe('span');
+    expect(placeholder.data.hProperties.className).toContain('unresolved-link');
+    expect(placeholder.value).toContain('assets/not-found.png');
+    expect(warning).toHaveBeenCalledWith(expect.stringContaining('项目/来源.md'));
+    warning.mockRestore();
   });
 });

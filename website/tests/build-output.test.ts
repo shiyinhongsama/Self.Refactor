@@ -33,3 +33,11 @@ it('builds graph data on demand instead of embedding it in the map page', () => 
   expect(JSON.stringify(graph)).not.toContain('00-库务/日记');
   expect(read('dist/map/index.html')).not.toContain('"nodes":');
 });
+
+it('builds a useful 404 page and preserves sanitized code highlighting', () => {
+  const notFound = read('dist/404.html');
+  expect(notFound).toContain('没有找到这篇笔记');
+  expect(notFound).toContain('href="/library/?search=1"');
+  expect(existsSync('dist/404.html')).toBe(true);
+  expect(read('dist/notes/2026-12-08-0004/index.html')).toMatch(/<pre[^>]*style=/);
+});

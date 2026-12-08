@@ -1,8 +1,9 @@
 import { expect, it } from 'vitest';
 import { libraryUrl, withBase } from '../src/lib/url';
 
-it('joins an internal path with the root base', () => {
+it('joins internal paths with root and subpath bases', () => {
   expect(withBase('/notes/1/', '/')).toBe('/notes/1/');
+  expect(withBase('/notes/1/', '/atlas/')).toBe('/atlas/notes/1/');
 });
 
 it('matches Astro lower-case directory routes on case-sensitive hosts', () => {

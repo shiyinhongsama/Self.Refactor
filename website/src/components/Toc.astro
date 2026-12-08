@@ -1,0 +1,13 @@
+---
+const { headings = [] } = Astro.props;
+const items = headings.filter((heading: any) => heading.depth === 2 || heading.depth === 3);
+---
+{items.length > 0 && (
+  <aside class="note-toc" aria-label="本页目录">
+    <span class="toc-label">ON THIS PAGE</span>
+    <nav>
+      {items.map((heading: any) => <a class={`depth-${heading.depth}`} href={`#${heading.slug}`}>{heading.text}</a>)}
+    </nav>
+    <div class="toc-tip"><span>✦</span><p>真正牢固的知识，<br />都见过第二次。</p></div>
+  </aside>
+)}

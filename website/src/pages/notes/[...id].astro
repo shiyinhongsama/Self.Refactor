@@ -1,6 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import NoteLayout from '../../layouts/NoteLayout.astro';
 import { buildRegistry } from '../../lib/registry';
 import { setActiveRegistry } from '../../lib/remark-obsidian';
 
@@ -11,13 +11,13 @@ export async function getStaticPaths() {
   setActiveRegistry(registry);
   return registry.notes.map(entry => ({
     params: { id: entry.uid ?? `_by-path/${entry.relativePath.replace(/\.md$/, '')}` },
-    props: { entry, contentEntry: contentEntries.get(entry.id)! }
+    props: { entry, contentEntry: contentEntries.get(entry.id)!, registry }
   }));
 }
 
-const { entry, contentEntry } = Astro.props;
-const { Content } = await render(contentEntry);
+const { entry, contentEntry, registry } = Astro.props;
+const { Content, headings } = await render(contentEntry);
 ---
-<BaseLayout title={entry.title}>
-  <main><h1>{entry.title}</h1><Content /></main>
-</BaseLayout>
+<NoteLayout note={entry} registry={registry} headings={headings}>
+  <Content />
+</NoteLayout>

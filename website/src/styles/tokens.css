@@ -1,0 +1,36 @@
+:root {
+  --paper: #f7f6f0;
+  --paper-2: #f1f0e8;
+  --surface: #fffef9;
+  --ink: #26372f;
+  --ink-soft: #647168;
+  --line: #dddfd5;
+  --green: #314b3e;
+  --mint: #dcefe5;
+  --peach: #f8e2d2;
+  --lilac: #e8e1f4;
+  --sky: #dcebf4;
+  --accent-bg: var(--mint);
+  --accent-soft: #edf7f1;
+  --accent-ink: #316a54;
+  --accent-line: #9bcab4;
+  --serif: 'Noto Serif SC', 'Songti SC', 'STSong', serif;
+  --sans: 'Manrope', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --mono: 'DM Mono', 'SFMono-Regular', Consolas, monospace;
+  --header-h: 88px;
+  color-scheme: light;
+}
+
+:root.night {
+  --paper: #18211c;
+  --paper-2: #1d2821;
+  --surface: #202d25;
+  --ink: #e1e8df;
+  --ink-soft: #a4b0a5;
+  --line: #354139;
+  --green: #54735e;
+  --accent-soft: #24362b;
+  --accent-ink: #b4d5bf;
+  --accent-line: #648c73;
+  color-scheme: dark;
+}

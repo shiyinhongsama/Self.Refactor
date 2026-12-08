@@ -1,0 +1,47 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import NoteRelations from '../components/NoteRelations.astro';
+import Toc from '../components/Toc.astro';
+import { libraryUrl, withBase } from '../lib/url';
+import type { NoteRecord, NoteRegistry } from '../lib/types';
+
+const { note, registry, headings } = Astro.props as {
+  note: NoteRecord;
+  registry: NoteRegistry;
+  headings: Array<{ depth: number; slug: string; text: string }>;
+};
+const parentPath = note.relativePath.split('/').slice(0, -1).join('/');
+const parentUrl = libraryUrl(parentPath);
+---
+<BaseLayout title={`${note.title} · 代码星图`} currentPath={Astro.url.pathname}>
+  <div class="reading-progress" aria-hidden="true"><i></i></div>
+  <main class="note-layout section-shell">
+    <aside class="note-sidebar">
+      <a class="back-link" href={parentUrl}>← 返回所在目录</a>
+      <div class="sidebar-stage">
+        <span>{note.data.type ?? 'NOTE'}</span>
+        <strong>{note.data.domain}</strong>
+        <small>{note.data.stack}</small>
+      </div>
+      <dl class="note-metadata">
+        <div><dt>主题</dt><dd>{note.data.topic}</dd></div>
+        <div><dt>状态</dt><dd>{note.data.status}</dd></div>
+        <div><dt>更新</dt><dd>{note.data.updated}</dd></div>
+      </dl>
+    </aside>
+    <article class="note-article" data-note-path={note.relativePath}>
+      <header class="lesson-header">
+        <div class="lesson-breadcrumb"><a href={withBase('/library/')}>知识库</a><span>/</span><span>{parentPath}</span></div>
+        <div class="lesson-kicker"><i></i><span>{note.data.type ?? 'note'}</span><span>{note.data.stack}</span></div>
+        <h1>{note.title}</h1>
+        <p class="lesson-subtitle">从知识本体出发，保留理解、边界与连接。</p>
+        <div class="lesson-byline"><span class="author-avatar">SR</span><div><strong>Self.Refactor</strong><span>持续重构中的个人知识库</span></div><div class="byline-meta"><span>UID {note.uid ?? '按路径寻址'}</span></div></div>
+      </header>
+      <div class="markdown-body" data-pagefind-body>
+        <slot />
+      </div>
+      <NoteRelations note={note} registry={registry} />
+    </article>
+    <Toc headings={headings} />
+  </main>
+</BaseLayout>

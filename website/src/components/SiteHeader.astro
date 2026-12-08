@@ -1,0 +1,26 @@
+---
+import { withBase } from '../lib/url';
+const { currentPath = '/' } = Astro.props;
+const nav = [
+  { href: withBase('/'), label: '成长航线', match: withBase('/') },
+  { href: withBase('/library/'), label: '知识库', match: withBase('/library/') },
+  { href: withBase('/map/'), label: '互动地图', match: withBase('/map/') }
+];
+---
+<header class="site-header">
+  <a class="brand" href={withBase('/')} aria-label="代码星图首页">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 36 36" fill="none"><path d="M18 3.5 31 11v14L18 32.5 5 25V11L18 3.5Z" stroke="currentColor" stroke-width="1.5"/><path d="m12 14 6-3.5 6 3.5v8l-6 3.5-6-3.5v-8Z" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="18" r="2.4" fill="currentColor"/></svg>
+    </span>
+    <span class="brand-copy"><strong>代码星图</strong><small>CODE ATLAS</small></span>
+  </a>
+  <nav class="main-nav" aria-label="主导航">
+    {nav.map(item => (
+      <a href={item.href} class:list={["nav-link", { active: item.match === withBase('/') ? currentPath === item.match : currentPath.startsWith(item.match) }]}>{item.label}</a>
+    ))}
+  </nav>
+  <div class="header-actions">
+    <span class="header-note"><span class="pulse-dot"></span> 学习，正在发生</span>
+    <a class="primary-button small" href={withBase('/library/')}>开始阅读 <span>↗</span></a>
+  </div>
+</header>

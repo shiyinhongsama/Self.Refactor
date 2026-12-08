@@ -1,0 +1,23 @@
+---
+import KnowledgeTree from './KnowledgeTree.astro';
+import { libraryUrl, withBase } from '../lib/url';
+import type { TreeNode } from '../lib/tree';
+
+interface Props {
+  nodes: TreeNode[];
+  depth?: number;
+}
+const { nodes, depth = 0 } = Astro.props;
+---
+<ul class:list={["knowledge-tree", `depth-${depth}`]}>
+  {nodes.map(node => (
+    <li class:list={["tree-node", { leaf: Boolean(node.url) }]}>
+      <a href={node.url ? withBase(node.url) : libraryUrl(node.path)}>
+        <span class="tree-icon" aria-hidden="true">{node.url ? '·' : '◇'}</span>
+        <span>{node.title}</span>
+        {!node.url && <small>{node.children.length}</small>}
+      </a>
+      {node.children.length > 0 && <KnowledgeTree nodes={node.children} depth={depth + 1} />}
+    </li>
+  ))}
+</ul>

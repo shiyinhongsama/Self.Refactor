@@ -1,0 +1,17 @@
+---
+import { withBase } from '../lib/url';
+import type { NoteRecord, NoteRegistry } from '../lib/types';
+
+const { note, registry } = Astro.props as { note: NoteRecord; registry: NoteRegistry };
+const titleOf = (raw: string) => raw.replace(/^\[\[|\]\]$/g, '').split('|')[0].split('#')[0];
+const related = (note.data.related ?? []).map(titleOf).map(title => registry.byTitle.get(title)).filter(Boolean);
+const covers = (note.data.covers ?? []).map(titleOf).map(title => registry.byTitle.get(title)).filter(Boolean);
+const backlinks = note.backlinks.map(path => registry.byPath.get(path)).filter(Boolean);
+---
+{(related.length > 0 || covers.length > 0 || backlinks.length > 0) && (
+  <section class="note-relations" aria-label="笔记关系">
+    {covers.length > 0 && <div class="relation-group"><h2>专题配对 <code>covers</code></h2><div class="relation-links">{covers.map(target => <a href={withBase(target!.url)}>{target!.title}<span>↗</span></a>)}</div></div>}
+    {related.length > 0 && <div class="relation-group"><h2>关联笔记</h2><div class="relation-links">{related.map(target => <a href={withBase(target!.url)}>{target!.title}<span>↗</span></a>)}</div></div>}
+    {backlinks.length > 0 && <div class="relation-group"><h2>被这些笔记引用</h2><div class="relation-links">{backlinks.map(target => <a href={withBase(target!.url)}>{target!.title}<span>↗</span></a>)}</div></div>}
+  </section>
+)}

@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import KnowledgeTree from '../../components/KnowledgeTree.astro';
+import { buildRegistry } from '../../lib/registry';
+import { buildKnowledgeTree } from '../../lib/tree';
+import { withBase } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('notes', ({ data }) => data.status !== 'archived');
+  const registry = buildRegistry(entries);
+  const paths = new Set<string>();
+  for (const note of registry.notes) {
+    const parts = note.relativePath.split('/').slice(0, -1);
+    parts.forEach((_, index) => paths.add(parts.slice(0, index + 1).join('/')));
+  }
+  return [...paths].map(path => ({
+    params: { path },
+    props: {
+      path,
+      notes: registry.notes.filter(note => note.relativePath.startsWith(`${path}/`))
+    }
+  }));
+}
+
+const { path, notes } = Astro.props;
+const tree = buildKnowledgeTree(notes);
+const title = path.split('/').at(-1);
+---
+<BaseLayout title={`${title} · 知识库 · 代码星图`} currentPath={Astro.url.pathname}>
+  <main class="library-page section-shell">
+    <header class="page-hero compact"><div class="lesson-breadcrumb"><a href={withBase('/library/')}>知识库</a><span>/</span><span>{path}</span></div><div class="eyebrow"><span class="eyebrow-line"></span> DIRECTORY</div><h1>{title}</h1><p>这个目录下当前收录 {notes.length} 篇笔记。</p></header>
+    <div class="library-panel"><KnowledgeTree nodes={tree} /></div>
+  </main>
+</BaseLayout>

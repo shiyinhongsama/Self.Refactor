@@ -25,6 +25,8 @@ img { max-width: 100%; height: auto; }
 .nav-link:hover, .nav-link.active { color: var(--ink); }
 .nav-link.active::after { content: ''; width: 4px; height: 4px; background: var(--ink); border-radius: 50%; position: absolute; bottom: 1px; left: calc(50% - 2px); }
 .header-actions { display: flex; align-items: center; gap: 18px; }
+.theme-toggle { width: 38px; height: 38px; flex: 0 0 38px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); font-size: 18px; line-height: 1; transition: border-color .2s, transform .2s; }
+.theme-toggle:hover { border-color: var(--accent-line); transform: rotate(12deg); }
 .header-note { display: flex; align-items: center; gap: 7px; font-size: 11px; color: var(--ink-soft); white-space: nowrap; }
 .pulse-dot { width: 6px; height: 6px; background: #7fa98e; border-radius: 50%; display: inline-block; position: relative; }
 .pulse-dot::after { content: ''; position: absolute; inset: -4px; border: 1px solid #9cbba7; border-radius: 50%; animation: pulse 2.2s ease-out infinite; }

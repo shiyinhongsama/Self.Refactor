@@ -37,7 +37,9 @@
   .brand-copy small { font-size: 6px; }
   .main-nav { gap: 14px; margin-left: auto; }
   .nav-link { font-size: 11px; }
-  .header-actions { display: none; }
+  .header-actions { margin-left: 4px; }
+  .header-actions .primary-button { display: none; }
+  .theme-toggle { width: 32px; height: 32px; flex-basis: 32px; font-size: 15px; }
   .hero { padding-block: 48px 45px; }
   .eyebrow { font-size: 8px; letter-spacing: 1px; gap: 7px; }
   .eyebrow-line { width: 18px; }

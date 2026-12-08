@@ -28,8 +28,9 @@ const parentUrl = libraryUrl(parentPath);
         <div><dt>状态</dt><dd>{note.data.status}</dd></div>
         <div><dt>更新</dt><dd>{note.data.updated}</dd></div>
       </dl>
+      <button class="immersive-toggle" type="button" data-immersive-toggle aria-pressed="false">专注阅读</button>
     </aside>
-    <article class="note-article" data-note-path={note.relativePath}>
+    <article class="note-article" data-note-path={note.relativePath} data-note-type={note.data.type}>
       <header class="lesson-header">
         <div class="lesson-breadcrumb"><a href={withBase('/library/')}>知识库</a><span>/</span><span>{parentPath}</span></div>
         <div class="lesson-kicker"><i></i><span>{note.data.type ?? 'note'}</span><span>{note.data.stack}</span></div>
@@ -44,4 +45,14 @@ const parentUrl = libraryUrl(parentPath);
     </article>
     <Toc headings={headings} />
   </main>
+  <script>
+    import { initReading } from '../scripts/reading';
+    import { enhanceInterview } from '../scripts/interview';
+    import { renderMermaids } from '../scripts/mermaid';
+
+    initReading();
+    const interview = document.querySelector('[data-note-type="interview"] .markdown-body');
+    if (interview) enhanceInterview(interview);
+    void renderMermaids(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+  </script>
 </BaseLayout>

@@ -75,7 +75,11 @@
 .toc-tip { display: flex; align-items: flex-start; gap: 8px; margin-top: 30px; padding: 14px 12px; background: var(--paper-2); border-radius: 8px; color: var(--ink-soft); }
 .toc-tip p { font-family: var(--serif); font-size: 9px; line-height: 1.8; margin: 0; }
 .reading-progress { position: fixed; left: 0; right: 0; top: 0; height: 2px; z-index: 80; pointer-events: none; }
-.reading-progress i { display: block; height: 100%; width: 0; background: #7ca58a; }
+.reading-progress i { display: block; height: 100%; width: 100%; transform: scaleX(0); transform-origin: left; background: #7ca58a; }
+.immersive-toggle { width: 100%; margin-top: 22px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--ink-soft); font-size: 10px; }
+.immersive-toggle:hover, .immersive-toggle[aria-pressed='true'] { color: var(--accent-ink); border-color: var(--accent-line); background: var(--surface); }
+.is-immersive .note-layout { grid-template-columns: minmax(0, 790px); justify-content: center; }
+.is-immersive .note-sidebar, .is-immersive .note-toc { display: none; }
 
 .night .hand-underline::after { background: #355141; }
 .night .stage-card { filter: saturate(.75) brightness(.82); }

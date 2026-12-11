@@ -1,6 +1,7 @@
 # Obsidian 工作区状态：每次打开都会变，多设备必然冲突
 .obsidian/workspace.json
 .obsidian/workspace-mobile.json
+.obsidian/*
 
 # Obsidian 缓存
 .obsidian/cache/

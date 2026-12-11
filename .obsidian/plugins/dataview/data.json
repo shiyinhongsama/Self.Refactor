@@ -1,9 +1,0 @@
-{
-  "renderNullAs": "\\-",
-  "warnOnEmptyResult": true,
-  "refreshEnabled": true,
-  "taskCompletionTracking": false,
-  "taskCompletionUseEmojiShorthand": false,
-  "taskCompletionText": "completion",
-  "taskCompletionDateFormat": "yyyy-MM-dd"
-}

@@ -54,7 +54,27 @@ Remove-Item Env:ATLAS_SITE
 
 ## Docker
 
-需要本机安装并启动 Docker。以下命令在库根目录执行：
+需要本机安装并启动 Docker。以下命令在库根目录执行。一键构建并启动（推荐）：
+
+```bash
+docker compose up --build -d
+```
+
+注意：`.dockerignore` 含中文路径（`00-库务/日记` 等），旧版 BuildKit（Docker 23 / Docker Desktop ≤ 4.18 一类）不认，构建会报 `header key "exclude-patterns" contains value with non-printable ASCII characters`。在这类环境里改用经典构建器（本机 Docker 23 即属此类）：
+
+```bash
+DOCKER_BUILDKIT=0 docker compose up --build -d
+```
+
+Docker 升级到较新版本后该缺陷消失，可直接用上面的无前缀命令。
+
+打开 `http://localhost:8080/`。默认端口 8080 被占用时用 `ATLAS_PORT` 覆盖（如 `ATLAS_PORT=9090 docker compose up --build -d`），子路径构建参数同样可用：`ATLAS_BASE=/atlas/ ATLAS_SITE=https://example.com/atlas docker compose up --build -d`。停止并移除容器：
+
+```bash
+docker compose down
+```
+
+不使用 Compose 时，等价的手工命令为：
 
 ```bash
 docker build -t self-refactor-atlas .

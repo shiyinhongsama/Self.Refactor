@@ -1,0 +1,12 @@
+services:
+  atlas:
+    build:
+      context: .
+      args:
+        ATLAS_BASE: ${ATLAS_BASE:-/}
+        ATLAS_SITE: ${ATLAS_SITE:-http://localhost:8080}
+    image: self-refactor-atlas:latest
+    container_name: self-refactor-atlas
+    ports:
+      - "${ATLAS_PORT:-8080}:80"
+    restart: unless-stopped

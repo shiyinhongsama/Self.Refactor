@@ -1,5 +1,6 @@
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 import { describe, expect, it, vi } from 'vitest';
+import { atlasConfig } from '../../atlas.config.mjs';
 import { parseCallout, remarkObsidian, splitObsidianText } from '../src/lib/remark-obsidian';
 
 describe('Obsidian text transforms', () => {
@@ -17,8 +18,10 @@ describe('Obsidian text transforms', () => {
       remarkPlugins: [[remarkObsidian, { targets, strict: true }]],
       syntaxHighlight: false
     });
-    const { code } = await markdown.render('[[A#intro|简介]] 和 `[[示例]]`\n\n```md\n[[示例]]\n```');
-    expect(code).toContain('<a href="/notes/1/#intro">简介</a>');
+    const { code } = await markdown.render('[[A#intro|简介]] 和 [[A#继承|示意]] 和 `[[示例]]`\n\n```md\n[[示例]]\n```');
+    const base = atlasConfig.base.replace(/\/$/, '');
+    expect(code).toContain(`<a href="${base}/notes/1/#intro">简介</a>`);
+    expect(code).toContain(`<a href="${base}/notes/1/#${encodeURI('继承')}">示意</a>`);
     expect(code.match(/\[\[示例\]\]/g)).toHaveLength(2);
   });
 

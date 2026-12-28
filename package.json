@@ -38,7 +38,9 @@
     "pagefind": "^1.6.0",
     "rehype-sanitize": "^6.0.0",
     "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
     "typescript": "^6.0.3",
+    "unified": "^11.0.5",
     "unist-util-visit": "^5.2.0",
     "vitest": "^5.1.2"
   }

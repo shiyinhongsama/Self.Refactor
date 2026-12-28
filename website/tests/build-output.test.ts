@@ -1,4 +1,5 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { JSDOM } from 'jsdom';
 import { expect, it } from 'vitest';
 
 export const read = (path: string) => readFileSync(path, 'utf8');
@@ -10,6 +11,14 @@ it('renders a real note as independent HTML without private content', () => {
   const html = read('dist/notes/2026-12-08-0004/index.html');
   expect(html).toContain('Java 面向对象核心机制');
   expect(html).not.toContain('00-库务/日记');
+});
+
+it('renders wiki-links inside the note body and leaves unpublished targets unlinked', () => {
+  const html = read('dist/notes/2026-12-07-0004/index.html');
+  const body = JSDOM.fragment(html).querySelector('.markdown-body')!;
+  expect(body.querySelector('a[href="/notes/2026-12-07-0005/"]')?.textContent).toBe('前端');
+  expect(body.textContent).not.toContain('[[前端]]');
+  expect(body.querySelector('span.unresolved-link')?.textContent).toBe('词表');
 });
 
 it('builds data-driven home, library and paired-note relations', () => {

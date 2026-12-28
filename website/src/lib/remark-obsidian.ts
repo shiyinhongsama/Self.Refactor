@@ -4,14 +4,9 @@ import { visit } from 'unist-util-visit';
 import { atlasConfig } from '../../../atlas.config.mjs';
 import { normalizeAssetReference } from './assets';
 import { resolveWikiLink } from './links';
+import { buildRegistry } from './registry';
 import { withBase } from './url';
-import type { NoteRegistry } from './types';
-
-let activeRegistry: NoteRegistry | undefined;
-
-export function setActiveRegistry(registry: NoteRegistry): void {
-  activeRegistry = registry;
-}
+import type { NoteEntry } from './types';
 
 export type ObsidianPart =
   | { kind: 'text'; value: string }
@@ -66,14 +61,16 @@ function assetNode(raw: string, alt: string, source: string) {
   const relative = path.relative(assetsRoot, sourcePath);
   const inside = relative !== '' && relative !== '..' && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative);
   if (!inside || !existsSync(sourcePath)) return missingAsset(raw, source);
-  return { type: 'image', url: withBase(`/${asset}`), alt: alt || asset.split('/').at(-1) };
+  return { type: 'image', url: withBase(`/${asset}`, atlasConfig.base), alt: alt || asset.split('/').at(-1) };
 }
 
-export function remarkObsidian() {
+export function remarkObsidian({ targets, strict }: { targets: NoteEntry[]; strict?: boolean }) {
+  const registry = buildRegistry(targets);
   return (tree: any, file: any) => {
+    if (file.data?.astro?.frontmatter?.status === 'archived') return;
     const source = file.path || file.history?.[0] || '';
     visit(tree, 'text', (node: any, index: number | undefined, parent: any) => {
-      if (!parent || index === undefined || !activeRegistry) return;
+      if (!parent || index === undefined || parent.type === 'link' || parent.type === 'linkReference') return;
       const parts = splitObsidianText(node.value);
       if (parts.length < 1 || parts.every(part => part.kind === 'text')) return;
       const children = parts.map(part => {
@@ -82,14 +79,14 @@ export function remarkObsidian() {
           return assetNode(part.raw, part.raw.split('/').at(-1) ?? '', source)
             ?? missingAsset(part.raw, source);
         }
-        const resolved = resolveWikiLink(activeRegistry!, source, part.raw);
+        const resolved = resolveWikiLink(registry, source, part.raw, strict);
         return resolved.unresolved
           ? {
               type: 'text',
               value: resolved.label,
               data: { hName: 'span', hProperties: { className: ['unresolved-link'] } }
             }
-          : { type: 'link', url: withBase(resolved.url), children: [{ type: 'text', value: resolved.label }] };
+          : { type: 'link', url: withBase(resolved.url, atlasConfig.base), children: [{ type: 'text', value: resolved.label }] };
       });
       parent.children.splice(index, 1, ...children);
     });

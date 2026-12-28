@@ -34,6 +34,14 @@ describe('note registry', () => {
     expect(registry.warnings[0]).toContain('项目/无 UID.md');
   });
 
+  it('matches preloaded wiki-link targets even when Astro slugifies the entry id', () => {
+    const filePath = '项目/无 UID.md';
+    const preloaded = buildRegistry([{ id: filePath, data: {} }]);
+    const page = buildRegistry([{ id: '项目/无-uid', filePath, data: {} }]).notes[0];
+    expect(page.title).toBe('无 UID');
+    expect(resolveWikiLink(preloaded, '项目/来源.md', page.title).url).toBe(page.url);
+  });
+
   it('fails strict link resolution with the source note path', () => {
     const previous = process.env.ATLAS_STRICT_LINKS;
     process.env.ATLAS_STRICT_LINKS = '1';

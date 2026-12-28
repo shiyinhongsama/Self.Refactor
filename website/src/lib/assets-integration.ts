@@ -3,14 +3,29 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { AstroIntegration } from 'astro';
 import fg from 'fast-glob';
-import matter from 'gray-matter';
+import { parseFrontmatter } from '@astrojs/markdown-remark';
 import sirv from 'sirv';
 import { atlasConfig } from '../../../atlas.config.mjs';
 import { copyReferencedAssets } from './assets';
 import { contentPatterns } from './content-policy';
 import type { NoteEntry } from './types';
 
-export function atlasAssets(): AstroIntegration {
+export async function readPublishedNotes(): Promise<NoteEntry[]> {
+  const files = await fg(contentPatterns(atlasConfig), {
+    cwd: atlasConfig.vaultRoot,
+    onlyFiles: true,
+    dot: false
+  });
+  const notes: NoteEntry[] = [];
+  for (const id of files.sort()) {
+    const source = await readFile(path.resolve(atlasConfig.vaultRoot, id), 'utf8');
+    const { frontmatter: data, content: body } = parseFrontmatter(source);
+    if (data.status !== 'archived') notes.push({ id, body, data });
+  }
+  return notes;
+}
+
+export function atlasAssets(notes: NoteEntry[]): AstroIntegration {
   const assetRoute = `${`/${atlasConfig.base}`.replace(/\/+/g, '/').replace(/\/$/, '')}/assets`;
   return {
     name: 'atlas-assets',
@@ -23,17 +38,6 @@ export function atlasAssets(): AstroIntegration {
         }));
       },
       'astro:build:done': async ({ dir }) => {
-        const files = await fg(contentPatterns(atlasConfig), {
-          cwd: atlasConfig.vaultRoot,
-          onlyFiles: true,
-          dot: false
-        });
-        const notes: NoteEntry[] = [];
-        for (const id of files.sort()) {
-          const parsed = matter(await readFile(path.resolve(atlasConfig.vaultRoot, id), 'utf8'));
-          if (parsed.data.status === 'archived') continue;
-          notes.push({ id, body: parsed.content, data: parsed.data });
-        }
         const copied = await copyReferencedAssets(atlasConfig.vaultRoot, notes, fileURLToPath(dir));
         if (copied.length) console.info(`[atlas-assets] 已复制 ${copied.length} 个被引用附件`);
       }

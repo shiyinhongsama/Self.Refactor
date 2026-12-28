@@ -1,13 +1,16 @@
 import type { NoteEntry, NoteRecord, NoteRegistry } from './types';
 
 const clean = (value: string) => value.replace(/\0/g, '');
-const pathWithoutMd = (id: string) => id.replace(/\.md$/i, '');
+const sourcePath = (entry: NoteEntry) => (entry.filePath ?? entry.id).replaceAll('\\', '/').replace(/\.md$/i, '');
 const encodePath = (path: string) => path.split('/').map(encodeURIComponent).join('/');
 
+export function noteRouteId(note: NoteRecord): string {
+  return note.uid ?? `_by-path/${sourcePath(note)}`;
+}
+
 export function noteUrl(note: NoteRecord): string {
-  return note.uid
-    ? `/notes/${encodeURIComponent(note.uid)}/`
-    : `/notes/_by-path/${encodePath(pathWithoutMd(note.relativePath))}/`;
+  const id = note.uid ? encodeURIComponent(note.uid) : encodePath(noteRouteId(note));
+  return `/notes/${id}/`;
 }
 
 export function buildRegistry(entries: NoteEntry[]): NoteRegistry {
@@ -15,7 +18,7 @@ export function buildRegistry(entries: NoteEntry[]): NoteRegistry {
     const relativePath = entry.id.replaceAll('\\', '/');
     const record = {
       ...entry,
-      title: clean(String(entry.data.title ?? pathWithoutMd(relativePath).split('/').at(-1))),
+      title: clean(String(entry.data.title ?? sourcePath(entry).split('/').at(-1))),
       uid: entry.data.uid ? clean(String(entry.data.uid)) : undefined,
       relativePath,
       outgoing: [],

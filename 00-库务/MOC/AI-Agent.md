@@ -7,7 +7,7 @@ stack: AI-Agent
 topic: 库务/MOC
 status: growing
 created: 2026-12-07
-updated: 2026-12-27
+updated: 2026-12-28
 source: []
 related:
   - "[[总览]]"
@@ -20,9 +20,9 @@ tags:
 
 # AI-Agent
 
-> 当前理解：AI-Agent 方向从模型调用协议起步，`LLM基础/` 下已收录第一篇专题《大语言模型 API：请求参数、流式输出、函数调用、上下文窗口与计费》，覆盖三套协议族（OpenAI Chat Completions 与 Responses、Anthropic Messages、DeepSeek 兼容接口）的边界、非流式往返与消息角色、请求参数按身份 / 采样 / 长度与输出形态 / 推理与工具 / 服务与缓存五组分类、token 与 BPE 分词（本机 tiktoken 实测中英文与代码的 token 密度、编码代际差异、`encoding_for_model` 对新模型名的 KeyError）、SSE 流式帧格式与客户端解析要点（中断、错误帧、usage 帧、工具调用分片、Anthropic 语义事件、Java HttpClient 实现）、函数调用五步循环与 strict 模式规则、并行调用、工具定义的 token 成本与延迟加载、失败处理与循环上限、上下文窗口包含输入输出与推理 token 且无状态 API 让累计输入平方增长、四类 token 与 OpenAI / DeepSeek 价目表、提示缓存的前缀匹配与放置策略、错误与重试边界、Chat Completions 与 Responses 对照、三家协议对照、客户端实现清单。阶段三「AI 能力」六条 P0 的第一条已覆盖，Prompt 工程、Tool Calling 与 MCP、上下文组织、RAG、边界确认仍待补。
+> 当前理解：AI-Agent 方向从模型调用协议、工具协议与上下文组织起步，已收录三个专题。`LLM基础/` 下的《大语言模型 API：请求参数、流式输出、函数调用、上下文窗口与计费》覆盖三套协议族（OpenAI Chat Completions 与 Responses、Anthropic Messages、DeepSeek 兼容接口）、请求参数五组分类、token 与 BPE 分词、SSE 流式解析、函数调用循环与 strict 模式、上下文窗口与无状态平方增长、四类 token 与价目表、提示缓存；`工具与MCP/` 下的《工具调用与 MCP：工具设计、参数校验、失败处理与协议》覆盖工具设计原则与注解、工具定义的 token 成本、三层参数校验、协议错误与工具执行错误的两分法、幂等重试与显式句柄、人在回路与安全清单、MCP 的宿主 / 客户端 / 服务端架构、JSON-RPC 与 `_meta`、2026-07-28 版的无状态设计（`server/discover` 取代 `initialize` 握手、MRTR 取代反向请求、`subscriptions/listen` 取代订阅）、stdio 与 Streamable HTTP 传输及头部校验、OAuth 2.1 资源服务器鉴权、Python 与 Java 官方 SDK 的实现、OpenAI Responses 内置的 `mcp` 工具。前两篇都用官方 SDK 在本机互为对端实测报文，模型行为未对真实模型实测。`上下文工程/` 下的《上下文组织：窗口预算、裁剪与压缩、记忆分层》覆盖预算公式与估算校准、配对完整性约束与按块裁剪、固定首问、工具结果与思考块清理（Anthropic 三种 context management 编辑）、摘要式压缩与 LangChain SummarizationMiddleware、OpenAI compaction 与触发点、记忆三层（热 / 温 / 冷）、MemGPT 与 Generative Agents 的记忆流检索评分、LangGraph Store、放置顺序与缓存、长上下文的位置效应与代价、一条上下文管线；本机在合成的 30 轮带工具调用的对话上实测七种策略（全量累计 166 万 token、3.31 美元，配对安全裁剪 29 万、0.58 美元）与记忆评分，Java 版裁剪器与 Python 结果一致。阶段三「AI 能力」六条 P0 已覆盖三条，Prompt 工程、RAG、边界确认仍待补。
 > 仍在重构：本页随笔记增加与理解变化重写，不追求一次定稿。
-> 上次重构于 2026-12-27。
+> 上次重构于 2026-12-28。
 
 ## 这个页面是什么
 
@@ -43,6 +43,14 @@ llm、prompt-engineering、rag、langchain、langchain4j、langgraph、mcp、ope
 ### llm / API 调用
 
 - [[大语言模型 API：请求参数、流式输出、函数调用、上下文窗口与计费]] —— 三套协议族与版本坐标、非流式往返与五种消息角色、请求参数五组分类（采样、长度与输出形态、推理与结构化输出、工具、服务与缓存）、token 与 BPE 分词及本机 tiktoken 实测、SSE 流式帧格式与客户端解析（中断、错误帧、usage 帧、工具调用分片、Anthropic 语义事件、Java 实现）、函数调用五步循环、strict 模式、并行调用、工具定义的 token 成本与延迟加载、失败处理与循环上限、上下文窗口与无状态平方增长、compaction、四类 token 与 OpenAI / DeepSeek 价目表、推理 token 成本、提示缓存的前缀匹配与放置策略、错误与重试边界、Chat Completions 与 Responses 对照、三家协议对照、客户端实现清单、常见误解、小结与练习。
+
+### mcp / 工具协议
+
+- [[工具调用与 MCP：工具设计、参数校验、失败处理与协议]] —— 工具设计原则（实习生测试、少于 20 个函数、枚举防非法状态）与 MCP 的 Tool 字段和四个注解、工具定义的 token 成本实测、三层参数校验与 JSON Schema 安全规则（`$ref` 不自动解引用、组合关键字限资源）、协议错误与工具执行错误的两分法及 Python SDK 的错误语义（崩溃细节只进 stderr）、超时后的重试边界与按 `tool_call_id` 的幂等执行、有状态工具的显式句柄、人在回路与安全清单、MCP 的宿主 / 客户端 / 服务端三层架构与四条设计原则、JSON-RPC 消息与 `resultType`、错误码分区（-32020 到 -32022）、`_meta` 的每请求版本与能力、无状态原则、modern 与 legacy 两代协议及兼容矩阵与 stdio 探测、SDK 服务端按连接首条消息锁世代、stdio 与 Streamable HTTP 的规则与头部校验（-32020）、MRTR 与 elicitation（返回 InputRequiredResult 与声明式 Resolve 两种写法、命令式 elicit 仅旧版）、进度与取消、订阅流、OAuth 2.1 资源服务器鉴权、分页与缓存、弃用清单、Python 与 Java SDK 的客户端与服务端实现、OpenAI Responses 内置的 `mcp` 工具、常见误解、小结与练习。
+
+### llm / 窗口与记忆
+
+- [[上下文组织：窗口预算、裁剪与压缩、记忆分层]] —— 上下文为什么稀缺（容量、成本、Lost in the Middle 的位置效应）、预算公式（窗口 − 工具 − 系统 − 本轮 − 输出与推理余量）与估算校准（结构开销本机代理 4.3%、单条消息 23 到 5,491 token）、配对完整性硬约束与 OpenAI / Anthropic 两套校验器、按块裁剪与固定首问、七种策略实测表（全量 105,716 token 对裁剪 8,516 对摘要加清理 8,953，累计 166 万对 29 万 token、费用 3.31 对 0.58 美元）、Java 版裁剪器与 Python 一致、工具结果清理（保留最近 1 / 2 / 4 / 8 轮省 80.6% / 78.4% / 71.5% / 58.2%）与 Anthropic `clear_tool_uses_20250919` 的参数、`clear_thinking_20251015`、摘要式压缩的流程与四条风险、LangChain `SummarizationMiddleware` 的工程处理、OpenAI 与 Anthropic 的服务端 compaction（默认 150,000 输入 token 触发、本机阈值 16,000 下第 4 轮越过）、记忆三层与 MemGPT 的虚拟上下文管理、Generative Agents 的 recency 0.995 / importance 1 到 10 / relevance 余弦与反思阈值 150、本机记忆评分里关键约束只排第二的发现、Anthropic memory 工具与 LangGraph Store、放置顺序与缓存、长上下文的代价、上下文管线图、常见误解、小结与练习。
 
 ## 待处理
 

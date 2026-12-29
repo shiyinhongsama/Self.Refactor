@@ -20,7 +20,7 @@ tags:
 
 # AI-Agent
 
-> 当前理解：AI-Agent 方向已收录模型调用协议、工具协议、上下文组织、检索增强生成与 Prompt 工程五个专题。`LLM基础/` 下的《大语言模型 API：请求参数、流式输出、函数调用、上下文窗口与计费》覆盖三套协议族（OpenAI Chat Completions 与 Responses、Anthropic Messages、DeepSeek 兼容接口）、请求参数五组分类、token 与 BPE 分词、SSE 流式解析、函数调用循环与 strict 模式、上下文窗口与无状态平方增长、四类 token 与价目表、提示缓存；`工具与MCP/` 下的《工具调用与 MCP：工具设计、参数校验、失败处理与协议》覆盖工具设计原则与注解、工具定义的 token 成本、三层参数校验、协议错误与工具执行错误的两分法、幂等重试与显式句柄、人在回路与安全清单、MCP 的宿主 / 客户端 / 服务端架构、JSON-RPC 与 `_meta`、2026-07-28 版的无状态设计（`server/discover` 取代 `initialize` 握手、MRTR 取代反向请求、`subscriptions/listen` 取代订阅）、stdio 与 Streamable HTTP 传输及头部校验、OAuth 2.1 资源服务器鉴权、Python 与 Java 官方 SDK 的实现、OpenAI Responses 内置的 `mcp` 工具。前两篇都用官方 SDK 在本机互为对端实测报文，模型行为未对真实模型实测。`上下文工程/` 下的《上下文组织：窗口预算、裁剪与压缩、记忆分层》覆盖预算公式与估算校准、配对完整性约束与按块裁剪、固定首问、工具结果与思考块清理（Anthropic 三种 context management 编辑）、摘要式压缩与 LangChain SummarizationMiddleware、OpenAI compaction 与触发点、记忆三层（热 / 温 / 冷）、MemGPT 与 Generative Agents 的记忆流检索评分、LangGraph Store、放置顺序与缓存、长上下文的位置效应与代价、一条上下文管线；本机在合成的 30 轮带工具调用的对话上实测七种策略（全量累计 166 万 token、3.31 美元，配对安全裁剪 29 万、0.58 美元）与记忆评分，Java 版裁剪器与 Python 结果一致。`检索增强生成/` 从检索证据的构建讲到排序与评估，以 36 篇学习笔记做本地对照。`LLM基础/` 下的 Prompt 工程专题用售后工单检验规则、示例与顺序如何影响分流。阶段三「AI 能力」六条 P0 已有五条配套笔记，边界确认仍待补。
+> 当前理解：AI-Agent 方向已收录模型调用协议、工具协议、上下文组织、检索增强生成、Prompt 工程与模型可靠性六个专题。`LLM基础/` 下的《大语言模型 API：请求参数、流式输出、函数调用、上下文窗口与计费》覆盖三套协议族（OpenAI Chat Completions 与 Responses、Anthropic Messages、DeepSeek 兼容接口）、请求参数五组分类、token 与 BPE 分词、SSE 流式解析、函数调用循环与 strict 模式、上下文窗口与无状态平方增长、四类 token 与价目表、提示缓存；`工具与MCP/` 下的《工具调用与 MCP：工具设计、参数校验、失败处理与协议》覆盖工具设计原则与注解、工具定义的 token 成本、三层参数校验、协议错误与工具执行错误的两分法、幂等重试与显式句柄、人在回路与安全清单、MCP 的宿主 / 客户端 / 服务端架构、JSON-RPC 与 `_meta`、2026-07-28 版的无状态设计（`server/discover` 取代 `initialize` 握手、MRTR 取代反向请求、`subscriptions/listen` 取代订阅）、stdio 与 Streamable HTTP 传输及头部校验、OAuth 2.1 资源服务器鉴权、Python 与 Java 官方 SDK 的实现、OpenAI Responses 内置的 `mcp` 工具。前两篇都用官方 SDK 在本机互为对端实测报文，模型行为未对真实模型实测。`上下文工程/` 下的《上下文组织：窗口预算、裁剪与压缩、记忆分层》覆盖预算公式与估算校准、配对完整性约束与按块裁剪、固定首问、工具结果与思考块清理（Anthropic 三种 context management 编辑）、摘要式压缩与 LangChain SummarizationMiddleware、OpenAI compaction 与触发点、记忆三层（热 / 温 / 冷）、MemGPT 与 Generative Agents 的记忆流检索评分、LangGraph Store、放置顺序与缓存、长上下文的位置效应与代价、一条上下文管线；本机在合成的 30 轮带工具调用的对话上实测七种策略（全量累计 166 万 token、3.31 美元，配对安全裁剪 29 万、0.58 美元）与记忆评分，Java 版裁剪器与 Python 结果一致。`检索增强生成/` 从检索证据的构建讲到排序与评估，以 36 篇学习笔记做本地对照。`LLM基础/` 下的 Prompt 工程专题用售后工单检验规则、示例与顺序如何影响分流。同目录的能力边界专题接着查证退款状态，区分模型误读、证据不足和依赖故障。阶段三「AI 能力」六条 P0 均已有学习笔记与配套题，收录进度不代表掌握度。
 > 仍在重构：本页随笔记增加与理解变化重写，不追求一次定稿。
 > 上次重构于 2026-12-29。
 
@@ -47,6 +47,10 @@ llm、prompt-engineering、rag、langchain、langchain4j、langgraph、mcp、ope
 ### prompt-engineering / 结构化提示与评估
 
 - [[Prompt 工程：结构化提示、示例学习与迭代优化]] —— 从「先别退款」和「直接退款」的区别讲到指令层级、示例选择与顺序、思维链的适用边界、任务拆解、输出契约、提示注入防护和版本回归。用本地 Qwen 对 30 条合成工单做对照，Java 复核 132 条预测，分析为何总分上升时申请误报反而增加。
+
+### llm / 能力边界与可靠性
+
+- [[大语言模型的能力边界与可靠性保障]] —— 由「商户发起打款」与「银行已到账」的区别讲到断言核验、权限、写入结果未知、选择性风险和安全降级。在 42 对本地生成中比较字符与业务含义的一致性，用 Java 验证 Resilience4j 的打开、半开和恢复。
 
 ### mcp / 工具协议
 

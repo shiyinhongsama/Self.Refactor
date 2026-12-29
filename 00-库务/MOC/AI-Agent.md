@@ -20,7 +20,7 @@ tags:
 
 # AI-Agent
 
-> 当前理解：AI-Agent 方向已收录模型调用协议、工具协议、上下文组织、检索增强生成、Prompt 工程、模型可靠性与框架编排七个专题。`LLM基础/` 下的《大语言模型 API：请求参数、流式输出、函数调用、上下文窗口与计费》覆盖三套协议族（OpenAI Chat Completions 与 Responses、Anthropic Messages、DeepSeek 兼容接口）、请求参数五组分类、token 与 BPE 分词、SSE 流式解析、函数调用循环与 strict 模式、上下文窗口与无状态平方增长、四类 token 与价目表、提示缓存；`工具与MCP/` 下的《工具调用与 MCP：工具设计、参数校验、失败处理与协议》覆盖工具设计原则与注解、工具定义的 token 成本、三层参数校验、协议错误与工具执行错误的两分法、幂等重试与显式句柄、人在回路与安全清单、MCP 的宿主 / 客户端 / 服务端架构、JSON-RPC 与 `_meta`、2026-07-28 版的无状态设计（`server/discover` 取代 `initialize` 握手、MRTR 取代反向请求、`subscriptions/listen` 取代订阅）、stdio 与 Streamable HTTP 传输及头部校验、OAuth 2.1 资源服务器鉴权、Python 与 Java 官方 SDK 的实现、OpenAI Responses 内置的 `mcp` 工具。前两篇都用官方 SDK 在本机互为对端实测报文，模型行为未对真实模型实测。`上下文工程/` 下的《上下文组织：窗口预算、裁剪与压缩、记忆分层》覆盖预算公式与估算校准、配对完整性约束与按块裁剪、固定首问、工具结果与思考块清理（Anthropic 三种 context management 编辑）、摘要式压缩与 LangChain SummarizationMiddleware、OpenAI compaction 与触发点、记忆三层（热 / 温 / 冷）、MemGPT 与 Generative Agents 的记忆流检索评分、LangGraph Store、放置顺序与缓存、长上下文的位置效应与代价、一条上下文管线；本机在合成的 30 轮带工具调用的对话上实测七种策略（全量累计 166 万 token、3.31 美元，配对安全裁剪 29 万、0.58 美元）与记忆评分，Java 版裁剪器与 Python 结果一致。`检索增强生成/` 从检索证据的构建讲到排序与评估，以 36 篇学习笔记做本地对照。`LLM基础/` 下的 Prompt 工程专题用售后工单检验规则、示例与顺序如何影响分流。同目录的能力边界专题接着查证退款状态，区分模型误读、证据不足和依赖故障。阶段三「AI 能力」六条 P0 均已有学习笔记与配套题。P1 从 `框架与编排/` 起步，借助 LangChain 与 LangGraph 验证退款流程如何等待审批和跨进程恢复。收录进度不代表掌握度。
+> 当前理解：AI-Agent 方向已收录模型调用协议、工具协议、上下文组织、检索增强生成、Prompt 工程、模型可靠性、框架编排与任务拆解八个专题。`LLM基础/` 下的《大语言模型 API：请求参数、流式输出、函数调用、上下文窗口与计费》覆盖三套协议族（OpenAI Chat Completions 与 Responses、Anthropic Messages、DeepSeek 兼容接口）、请求参数五组分类、token 与 BPE 分词、SSE 流式解析、函数调用循环与 strict 模式、上下文窗口与无状态平方增长、四类 token 与价目表、提示缓存；`工具与MCP/` 下的《工具调用与 MCP：工具设计、参数校验、失败处理与协议》覆盖工具设计原则与注解、工具定义的 token 成本、三层参数校验、协议错误与工具执行错误的两分法、幂等重试与显式句柄、人在回路与安全清单、MCP 的宿主 / 客户端 / 服务端架构、JSON-RPC 与 `_meta`、2026-07-28 版的无状态设计（`server/discover` 取代 `initialize` 握手、MRTR 取代反向请求、`subscriptions/listen` 取代订阅）、stdio 与 Streamable HTTP 传输及头部校验、OAuth 2.1 资源服务器鉴权、Python 与 Java 官方 SDK 的实现、OpenAI Responses 内置的 `mcp` 工具。前两篇都用官方 SDK 在本机互为对端实测报文，模型行为未对真实模型实测。`上下文工程/` 下的《上下文组织：窗口预算、裁剪与压缩、记忆分层》覆盖预算公式与估算校准、配对完整性约束与按块裁剪、固定首问、工具结果与思考块清理（Anthropic 三种 context management 编辑）、摘要式压缩与 LangChain SummarizationMiddleware、OpenAI compaction 与触发点、记忆三层（热 / 温 / 冷）、MemGPT 与 Generative Agents 的记忆流检索评分、LangGraph Store、放置顺序与缓存、长上下文的位置效应与代价、一条上下文管线；本机在合成的 30 轮带工具调用的对话上实测七种策略（全量累计 166 万 token、3.31 美元，配对安全裁剪 29 万、0.58 美元）与记忆评分，Java 版裁剪器与 Python 结果一致。`检索增强生成/` 从检索证据的构建讲到排序与评估，以 36 篇学习笔记做本地对照。`LLM基础/` 下的 Prompt 工程专题用售后工单检验规则、示例与顺序如何影响分流。同目录的能力边界专题接着查证退款状态，区分模型误读、证据不足和依赖故障。阶段三「AI 能力」六条 P0 均已有学习笔记与配套题。P1 从 `框架与编排/` 起步，借助 LangChain 与 LangGraph 验证退款流程如何等待审批和跨进程恢复。任务拆解专题接着从「为什么只退了一件的钱」推导调查步骤，检验哪些证据足以回答问题。收录进度不代表掌握度。
 > 仍在重构：本页随笔记增加与理解变化重写，不追求一次定稿。
 > 上次重构于 2026-12-29。
 
@@ -67,6 +67,10 @@ llm、prompt-engineering、rag、langchain、langchain4j、langgraph、mcp、ope
 ### langgraph / 框架与编排
 
 - [[LangChain 与 LangGraph：链式调用、图编排与状态持久化]] —— 从本地模型分类链讲到超步、字段合并、条件路由、动态分派与检查点。用并行分支对照汇合次数，再让退款流程在写完账本但未交回节点结果时退出，观察重启后怎样复用回执。
+
+### agent / 任务拆解
+
+- [[Agent 任务拆解：从模糊需求到可执行计划]] —— 从逐件解释退款差额反推必要证据，区分选单、授权、基本计划与按需补查。穷举五步计划的 120 种排列，对照本地模型生成与程序展开，再观察补查发现版本变化后，为什么多一次读取反而少了一条可用结论。
 
 ## 待处理
 

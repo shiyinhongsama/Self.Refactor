@@ -9,6 +9,7 @@ export const atlasConfig = {
     '架构与基础设施/**/*.md',
     'AI-Agent/**/*.md',
     '通用工程/**/*.md',
+    '源码阅读/**/*.md',
     '项目/**/*.md',
     '面试/**/*.md',
     '00-库务/MOC/**/*.md'

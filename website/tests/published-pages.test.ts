@@ -32,6 +32,20 @@ it('publishes exactly the same notes in HTML, search and the graph', () => {
   expect(identities(graph.nodes.filter(node => node.kind === 'note'))).toEqual(identities(registry.notes));
 });
 
+it('links the source reading MOC to published articles, not just plain titles', () => {
+  const moc = registry.byTitle.get('源码阅读')!;
+  const page = JSDOM.fragment(readFileSync(`dist${moc.url}index.html`, 'utf8'));
+  const body = page.querySelector('.markdown-body')!;
+  const readings = registry.notes.filter(note =>
+    note.data.domain === '源码阅读' && moc.body?.includes(`[[${note.title}]]`)
+  );
+  expect(readings.length).toBeGreaterThan(0);
+  for (const note of readings) {
+    expect(body.querySelector(`a[href="${base}${note.url}"]`)?.textContent).toBe(note.title);
+    expect(routes.has(base + decodeURIComponent(note.url))).toBe(true);
+  }
+});
+
 const markdown = unified().use(remarkParse).use(remarkGfm);
 
 // 独立读取正文文本节点，不复用渲染插件，也不把代码示例或附件当成双链。

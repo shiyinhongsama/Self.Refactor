@@ -9,6 +9,7 @@ COPY 后端 ./后端
 COPY 架构与基础设施 ./架构与基础设施
 COPY AI-Agent ./AI-Agent
 COPY 通用工程 ./通用工程
+COPY 源码阅读 ./源码阅读
 COPY 项目 ./项目
 COPY 面试 ./面试
 COPY 00-库务/MOC ./00-库务/MOC

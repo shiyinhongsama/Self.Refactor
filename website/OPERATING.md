@@ -91,7 +91,8 @@ docker build --build-arg ATLAS_BASE=/atlas/ --build-arg ATLAS_SITE=https://examp
 
 ## 发布边界与故障排查
 
-- 只发布五个知识域、`项目/`、`面试/` 和 `00-库务/MOC/`；`status: archived` 不发布。
+- 只发布五个技术栈族、`源码阅读/`、`项目/`、`面试/` 和 `00-库务/MOC/` 中的 Markdown。`seed` 会发布，`status: archived` 不发布。
+- 源码阅读索引在 `00-库务/MOC/`，正文在 `源码阅读/`。若部署后仅看到标题文字，先确认服务器已拉取最新提交，再执行 `docker compose up -d --build`；只重启旧容器不会更新静态页面。
 - 日记、其他库务文件、归档、隐藏目录、`website/`、`node_modules/` 和 `dist/` 均不进入内容集合。
 - 缺失双链默认显示降级文本并记录源笔记；设置 `ATLAS_STRICT_LINKS=1` 后构建遇错即停。
 - 缺失附件显示可见占位并跳过复制；只有 `assets/` 内被正文引用的附件会复制到产物。
